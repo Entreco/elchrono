@@ -7,8 +7,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.3 |
-| Current change review | Issue #82 verification update; human acceptance and required specialist review pending |
+| Revision | 3.4 |
+| Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -22,7 +22,7 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 ## Purpose and limits
 
 This protocol contains planned test procedures and acceptance criteria for
-[M2-DOC-001, revision 2.3, Product requirements](../product/requirements.md).
+[M2-DOC-001, revision 2.4, Product requirements](../product/requirements.md).
 The exact source revisions and requirement-to-source, risk, design, usability,
 and test relationships are identified in the
 [requirements traceability matrix](../safety/requirements-traceability-matrix.md).
@@ -53,6 +53,31 @@ hours. No accessibility conformance baseline is selected by this protocol.
 | TP-REQ-014 | [REQ-014](../product/requirements.md#requirement-identification) | Test full-duration preview, actual valid duration changes, unchanged values, appearance edits, invalid drafts, persistence, reopen and read/save failures across paused, running-intent, finished and interrupted states. | Preview updates immediately; only an actual valid duration change resets the engine paused to full. Preview does not advance it or clear interruption. Invalid drafts retain last valid preview and show an error; invalid/stale storage defaults safely with surfaced error; failures are not reported as saves. Reopen restores settings, not countdown continuity. Overlay need not expose a sharp preview. |
 | TP-REQ-015 | [REQ-015](../product/requirements.md#requirement-identification) | Measure Timer and panel bounds before, during and after both directions, including interruption, reversal and resizing. Inspect Settings and About at compact and expanded widths, and exercise back, predictive-back cancellation, labels, focus, semantics, scrolling, reduced motion and clipping. Check glass and native blur on supported renderers and fallbacks, including Android below API 31 and API 32. | One full-window Timer remains stationary. Both panels enter from and exit to the left; About overlays Settings. Compact panels fill the width and expanded panels do not exceed 440 dp. Controls remain sharp, labeled and reachable; hidden layers do not leak semantics or focus. Record renderer-specific blur, glass and fallbacks rather than inferring them from compilation. |
 | TP-REQ-016 | [REQ-016](../product/requirements.md#requirement-identification) | On every configured target, record cold and warm starts, first run, full process restart, and recreation with default, saved dark and saved light backgrounds. Record first visible system-owned and app-owned frames; corrupt or deny storage and observe feedback. Confirm all settings restore and the previous countdown does not resume or start. | App-owned startup surfaces match the validated background as early as supported; configurable system-owned surfaces use the dark default. A static system-to-selected-color transition is allowed and recorded. First run or invalid/unavailable storage uses the default; storage errors are visible. Restart does not recover or auto-start a countdown. Unavailable targets or missing recordings are blocked, not passed. |
+
+### Proposed v2 verification
+
+These are planned candidate cases for
+[REQ-017 through REQ-023](../product/requirements.md#proposed-v2-user-needs),
+not executed tests or approved complete specifications. Final device pairs,
+threat model, commissioning, offline/revocation policy, timing transitions,
+media behavior and numerical usability/range targets require owner and
+specialist review. Record build, device/OS/browser, network conditions,
+provider version and outcomes; unavailable prerequisites are blocked, not
+passed. Do not use real credentials, patient data or identifiable logs in
+repository evidence.
+
+| Test ID | Proposed procedure | Candidate acceptance criteria |
+|---|---|---|
+| TP-REQ-017 | Try all patient-facing Settings entry paths and unauthorized configuration changes, including supported navigation and external-app/OS escape paths, on each target; exercise approved caregiver access. | Patient-facing app paths do not provide caregiver Settings or accept unauthorized changes; authorized access works as specified. OS/provider escape limitations are recorded and must not be presented as enforced containment. |
+| TP-REQ-018 | Attempt each timer and media action as an unauthorized user, then as an authorized caregiver across running, paused, finished, idle and interrupted states. | Unauthorized actions are rejected without changing state; authorized actions follow reviewed state-transition rules. Unspecified transitions block acceptance. |
+| TP-REQ-019 | Use each supported patient input and assistive method to find and adjust volume; try navigating from that control to Settings and caregiver-only actions. | Volume is operable and labeled for the supported target without granting caregiver access; no unsupported system-volume capability is claimed. |
+| TP-REQ-020 | Pair approved devices and operate from representative locations outside the room on each supported target/network, including denied permissions and failed discovery. | The intended display can be selected and controlled under the reviewed supported conditions; failure is visible. Distance, wall/network setup and success thresholds must be specified before results can establish coverage. |
+| TP-REQ-021 | With authorized provider test accounts and supported apps, request music/video; cover missing app, denied authorization, unavailable content, app switching, lifecycle changes and return to the timer. | Confirmed playback is distinguished from request submission, rejection and unknown status. Actual timer state, visibility and interruption match reviewed rules; unsupported provider/target pairs are not called successful. |
+| TP-REQ-022 | Disconnect the local network and internet separately; inject rejected, dropped, delayed and duplicate commands and provider failures while using controllable timer time. | The caregiver sees failure or unknown rather than false success; timer operation and remaining-time presentation do not depend on internet or music. Reconnection does not silently apply stale actions; the exact conflict and expiry rules require review. |
+| TP-REQ-023 | Exercise enrollment, untrusted discovery, wrong-display selection, spoofed peers, tampered/replayed traffic, unauthorized devices, credential loss and revocation, with local disconnection and recovery. Conduct a separate security review and observe representative non-technical caregiver tasks. | Unauthenticated or unauthorized commands and replay attempts cannot change protected state in the reviewed threat model; revocation and recovery follow the approved policy. Caregivers can complete reviewed tasks within agreed measures; absent threat-model, usability thresholds or evidence blocks acceptance. |
+
+No v2 test, security assessment, platform support, usability validation or
+control effectiveness is claimed by this table.
 
 ### Issue #95 startup candidate evidence
 
@@ -692,3 +717,4 @@ input, screen readers, no-clipping across sizes and human review remain open.
 | 3.1 | Make duration-entry verification conditional on keyboard availability and record the tvOS Compose dependency blocker, installed simulator evidence, and pending Apple TV verification without claiming support. |
 | 3.2 | Record issue #82 Android TV APK generation, the missing AVD image and absent connected target, bounded JVM duration-field focus testing, and blocked target/human verification without claiming support. |
 | 3.3 | Add startup-background and settings-restoration criteria and bounded local evidence; retain platform and human-review blockers. |
+| 3.4 | Add proposed v2 security, caregiver, volume, nearby-control and provider verification cases; all results and decision-dependent criteria remain pending. |

@@ -7,7 +7,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-001 |
-| Revision | 2.3 |
+| Revision | 2.4 |
 | Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -124,6 +124,35 @@ direction; it must not be reused. No WCAG conformance baseline is selected by
 this register. This does not remove applicable accessibility laws or the
 project's general accessibility and usability expectations.
 
+## Proposed v2 user needs
+
+On 2026-11-26 the product owner relayed positive client feedback about the
+hosted browser demonstration and requests to prevent patient access to
+Settings, operate from outside the room, and remotely start music/video.
+This is client-reported input, not a usability session, representative
+preference, or evidence that these functions exist. The owner confirmed the
+following v2 direction. The requirements below are proposed candidates, not
+reviewed implementation specifications; they do not amend REQ-005, D-01,
+D-02, D-03 or the v1 Main actions.
+
+| ID | Proposed v2 requirement / need |
+|---|---|
+| REQ-017 | Settings and configuration changes shall be restricted to authorized caregivers; patients shall not be given access to caregiver Settings. Compare a separate caregiver interface with protected on-device access before choosing an architecture. |
+| REQ-018 | Timer actions and media initiation/control shall be reserved for authorized caregivers. Patient access to volume is addressed separately by REQ-019. |
+| REQ-019 | A patient shall be able to adjust volume without obtaining access to caregiver Settings or caregiver-only timer and media controls. Actual platform and provider volume capabilities remain to be assessed. |
+| REQ-020 | An authorized caregiver shall be able to configure and control the patient display from nearby without entering the room. Internet-wide control is a future option, not a v2 commitment. Supported distances, network environments and reliability criteria require review. |
+| REQ-021 | An authorized caregiver shall be able to request music and video playback for the patient experience from outside the room, preferring supported integrations with existing provider apps such as Spotify or YouTube where available and permitted. Provider/platform eligibility, playback and timer visibility are not established. |
+| REQ-022 | Failed, rejected or unconfirmed remote and media actions shall not be presented to the caregiver as successful. Timer operation and remaining-time presentation shall remain independent of music and internet availability. |
+| REQ-023 | Caregiver enrollment and remote access shall protect display identity and authorized control against unauthorized use; setup and recovery shall be understandable to non-technical caregivers. Security takes priority over usability when alternatives conflict. |
+
+Security properties, trust establishment, caregiver identity, lost-device
+recovery, access revocation, conflict handling and the effects of remote
+changes on a running timer remain open. No unprotected fallback is implied.
+The [v2 feasibility and threat assessment](../architecture/caregiver-remote-control-feasibility.md)
+compares options and records platform/provider limitations. The
+[test protocol](../testing/test-protocol.md#proposed-v2-verification)
+contains proposed criteria and pending decision-dependent cases.
+
 The test protocol, not this register, defines acceptance criteria and planned
 verification. The requirements traceability matrix maintained under
 [issue #25](https://github.com/Entreco/elchrono/issues/25) is the authoritative
@@ -173,3 +202,4 @@ does not establish that they were resolved.
 | 2.1 | Record the independent-field implementation candidate and focused JVM test coverage; retain platform, accessibility, usability, risk-review, and requirement-approval gaps. |
 | 2.2 | Make duration entry conditional on keyboard availability: platform text input for physical/virtual keyboards and the app keypad when none is available; retain platform verification and Apple TV integration gaps. |
 | 2.3 | Add the startup-background requirement and static system-surface limitation; retain platform verification and review gaps. |
+| 2.4 | Record client feedback and proposed v2 caregiver, patient, remote access, security and media needs without changing the v1 baseline or claiming implementation. |

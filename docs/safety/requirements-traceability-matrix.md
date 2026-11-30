@@ -6,8 +6,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-003 |
-| Revision | 5.4 |
-| Current change review | Issue #82 verification update; human acceptance and required specialist review pending |
+| Revision | 5.5 |
+| Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Requirements and software-safety review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -23,8 +23,8 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 This matrix is the authoritative cross-reference between the intended-use
 source, product requirements, risks, design/usability evidence, and test
 protocol. Requirement statements live in
-[M2-DOC-001, revision 2.3](../product/requirements.md); acceptance criteria and
-procedures live in [M2-DOC-002, revision 3.3](../testing/test-protocol.md).
+[M2-DOC-001, revision 2.4](../product/requirements.md); acceptance criteria and
+procedures live in [M2-DOC-002, revision 3.4](../testing/test-protocol.md).
 Do not duplicate those statements or criteria here.
 
 The mappings below are initial and proposed. Design links are included when
@@ -33,15 +33,16 @@ actual evidence is recorded.
 
 | Source record | Revision | Relationship |
 |---|---|---|
-| [M1-DOC-002, intended use](../product/intended-use.md) | 1.2 candidate | Product purpose, roles, use, and limitations |
-| [M2-DOC-001, product requirements](../product/requirements.md) | 2.3 candidate | Adds startup background behavior; platform, accessibility, usability, risk review, and approval remain pending |
-| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.16 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
-| [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.13 candidate | Startup and settings-restoration risks linked; platform and human review remain pending |
-| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.3 candidate | Startup and settings-restoration criteria and bounded local evidence; broader platform and human verification remain pending |
-| [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.5 candidate | Proposed duration input and Settings design; exact-head review pending |
-| [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.6 candidate | Future refinement review scope; no participant session authorized |
-| [M2-DOC-006, usability findings and evidence status](../usability/usability-findings.md) | 1.2 candidate | Retrospective sessions and extended G06 redesign gap |
-| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 0.4 candidate | Retains shared Compose controls, records the remote-focus candidate, evidence limits, and no support commitment |
+| [M1-DOC-002, intended use](../product/intended-use.md) | 1.3 candidate | Product purpose, roles, use, limitations and proposed v2 role separation |
+| [M2-DOC-001, product requirements](../product/requirements.md) | 2.4 candidate | Adds proposed v2 needs; platform, accessibility, usability, risk review, and approval remain pending |
+| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.17 candidate | RISK-001 through RISK-008 traced below; review pending; no control effectiveness or risk reduction claimed |
+| [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.14 candidate | Proposed v2 remote risks linked; platform and human review remain pending |
+| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.4 candidate | Adds proposed v2 cases; broader platform and human verification remain pending |
+| [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.7 candidate | Proposed v2 flows and v1 design; exact-head review pending |
+| [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.7 candidate | Future v2 and refinement review scope; no participant session authorized |
+| [M2-DOC-006, usability findings and evidence status](../usability/usability-findings.md) | 1.3 candidate | Retrospective sessions, reported client input and v2 evidence gap |
+| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 0.7 candidate | Retains shared Compose controls, records the remote-focus candidate, evidence limits, and no support commitment |
+| [M3-DOC-009, caregiver remote-control feasibility](../architecture/caregiver-remote-control-feasibility.md) | 0.1 candidate | V2 alternatives, threat scenarios and evidence gaps; no selected solution |
 
 ## Traceability
 
@@ -72,6 +73,28 @@ evidence; common JVM compilation is blocked by the pre-existing TV test signatur
 mismatch. Actual Activity retention, rotation, focus, scroll and no-clipping
 delivery remain unverified. No control effectiveness or human acceptance is
 inferred from compilation or domain results.
+
+## Proposed v2 traceability
+
+These are future candidates; every associated test, design, security control,
+provider path, platform and representative-user finding is pending. The
+reported client feedback and proposed owner direction are recorded in
+[M2-DOC-001](../product/requirements.md#proposed-v2-user-needs); the
+[proposed v2 role source](../product/intended-use.md#proposed-v2-role-separation)
+does not change v1.
+
+| Requirement | Proposed risk and control links | Design / review | Planned test |
+|---|---|---|---|
+| REQ-017 | RISK-004, RISK-007; RC-007-1/2/3 | [V2 flows](../design/accessible-screen-flows-and-theme-prototypes.md#proposed-v2-role-separated-flows) | TP-REQ-017, TP-REQ-023 |
+| REQ-018 | RISK-001, RISK-002, RISK-007, RISK-008; RC-007-1, RC-008-2 | V2 flows; [threat assessment](../architecture/caregiver-remote-control-feasibility.md#threat-and-failure-scenarios) | TP-REQ-018, TP-REQ-023 |
+| REQ-019 | RISK-003, RISK-005, RISK-007; RC-007-3 | V2 flows; [usability plan](../usability/usability-plan.md#proposed-v2-role-separation-review) | TP-REQ-019 |
+| REQ-020 | RISK-007, RISK-008; RC-007-1/2, RC-008-1/2 | [Communication alternatives](../architecture/caregiver-remote-control-feasibility.md#candidate-system-and-trust-boundaries) | TP-REQ-020, TP-REQ-023 |
+| REQ-021 | RISK-002, RISK-003, RISK-007, RISK-008; RC-007-3, RC-008-3 | [Provider feasibility](../architecture/audio-provider-feasibility-findings.md#proposed-v2-remote-use-of-installed-apps) | TP-REQ-021 |
+| REQ-022 | RISK-001, RISK-002, RISK-003, RISK-008; RC-003-2/3, RC-008-2/3 | [V2 flows](../design/accessible-screen-flows-and-theme-prototypes.md#proposed-v2-role-separated-flows) | TP-REQ-022 |
+| REQ-023 | RISK-007, RISK-008; RC-007-1/2/3, RC-008-1 | [Threat assessment](../architecture/caregiver-remote-control-feasibility.md#threat-and-failure-scenarios); usability plan | TP-REQ-023 |
+
+Test IDs refer to the [proposed v2 verification table](../testing/test-protocol.md#proposed-v2-verification).
+No earlier v1 test result verifies these candidates.
 
 ## Reverse coverage
 
@@ -108,12 +131,14 @@ rationale.
 
 | Risk | Linked requirements |
 |---|---|
-| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014, REQ-016 |
-| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014, REQ-016 |
-| RISK-003 | REQ-008; REQ-010 if audio is added in v2 |
-| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014, REQ-016 |
-| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016 |
+| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014, REQ-016, REQ-018, REQ-022 |
+| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014, REQ-016, REQ-018, REQ-021, REQ-022 |
+| RISK-003 | REQ-008, REQ-019, REQ-021, REQ-022; REQ-010 if audio is added in v2 |
+| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014, REQ-016, REQ-017 |
+| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-019 |
 | RISK-006 | REQ-003, REQ-004, REQ-009, REQ-011 |
+| RISK-007 | REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-023 |
+| RISK-008 | REQ-018, REQ-020, REQ-021, REQ-022, REQ-023 |
 
 | Planned test | Linked requirement |
 |---|---|
@@ -132,6 +157,13 @@ rationale.
 | TP-REQ-014 | REQ-014 |
 | TP-REQ-015 | REQ-015 |
 | TP-REQ-016 | REQ-016 |
+| TP-REQ-017 | REQ-017 |
+| TP-REQ-018 | REQ-018 |
+| TP-REQ-019 | REQ-019 |
+| TP-REQ-020 | REQ-020 |
+| TP-REQ-021 | REQ-021 |
+| TP-REQ-022 | REQ-022 |
+| TP-REQ-023 | REQ-023 |
 
 REQ-007 was retired before approval and is not an active requirement; it has
 no planned test. No test result is implied by these planned links.
@@ -185,7 +217,7 @@ resolve usability evidence gaps.
 ## Evidence and limitations
 
 The intended-use record and M1 risk assessment have unresolved review gates.
-The RISK-001 through RISK-006 mappings are proposed links, not evidence of
+The RISK-001 through RISK-008 mappings are proposed links, not evidence of
 implemented controls. The product owner has explicitly accepted the unprotected
 Settings exposure for v1, but RISK-004 acceptability remains undetermined
 pending competent review. M2-DOC-006 records facilitator-reported
@@ -270,3 +302,4 @@ test procedures or acceptance criteria in this matrix.
 | 5.2 | Align traceability to the keyboard-kind-dependent REQ-001 input rule and record the Apple TV target blocker and pending platform verification. |
 | 5.3 | Record issue #82 Android TV APK-build and bounded JVM input evidence while retaining blocked device verification, Apple TV integration, and human-review gaps. |
 | 5.4 | Trace startup appearance and settings restoration to REQ-016 and TP-REQ-016; retain platform and human-review gaps. |
+| 5.5 | Trace proposed v2 caregiver, security, remote operation, volume and media needs to pending risks, design and verification. |

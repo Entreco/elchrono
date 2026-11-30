@@ -7,7 +7,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.5 |
+| Revision | 3.6 |
 | Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -689,6 +689,12 @@ remain unverified. `sdkmanager --list_installed` did not return a usable package
 inventory in this environment; the successful build/package and effective
 settings above do not establish device coverage or platform support.
 
+PR #97 adds an Android CI job to run `./kotlin build -m android` and
+`./kotlin package -m android --variant release --format aab`, and to upload the
+unsigned AAB with checksum and source metadata. Hosted execution and artifact
+inspection are pending until a specific workflow run is checked. These commands
+do not verify the device or behavioral acceptance criteria above.
+
 ## Revision history
 
 | Revision | Change |
@@ -728,3 +734,4 @@ settings above do not establish device coverage or platform support.
 | 3.3 | Add startup-background and settings-restoration criteria and bounded local evidence; retain platform and human-review blockers. |
 | 3.4 | Record issue #93 Android build and unsigned AAB evidence, effective scaffold settings, and blocked physical-device/release verification without claiming support or readiness. |
 | 3.5 | Link the issue #93 execution record to draft PR #97; human acceptance and required reviews remain pending. |
+| 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |

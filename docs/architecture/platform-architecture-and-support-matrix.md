@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-007 |
-| Revision | 0.9 |
+| Revision | 1.0 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Cross-platform architecture; browser/desktop; Android/iOS; TV input; provider, privacy, licensing/policy, lifecycle/audio, and accessibility/input scopes: @Entreco, designated by the product owner on 2026-11-19; final exact-head acceptance pending |
@@ -117,6 +117,11 @@ extraction or hidden/minimized-window background playback through the reviewed
 IFrame Player API. All other unverified provider/platform combinations remain
 unverified, not implicitly supported or rejected.
 
+PR #97 adds an Android CI build and unsigned AAB artifact job; hosted execution
+and artifact inspection must be verified before it is treated as build
+evidence. The job cannot establish Android mobile runtime behavior, minimum
+OS support, or a release decision.
+
 ## Cross-cutting boundaries and open decisions
 
 - **Product and intended use:** Preserve the non-medical intended use and
@@ -205,3 +210,4 @@ unverified, not implicitly supported or rejected.
 | 0.7 | Record issue #82 Android TV APK-build evidence and the unavailable AVD/device, preserving blocked runtime verification and no-support status. |
 | 0.8 | Record issue #93 Android build and unsigned AAB packaging evidence while retaining blocked device verification, undecided support baseline, and no release claim. |
 | 0.9 | Link the issue #93 support-matrix evidence to draft PR #97; required reviews and human acceptance remain pending. |
+| 1.0 | Record the Android CI job and retain pending hosted-run, mobile runtime, support, and release evidence. |

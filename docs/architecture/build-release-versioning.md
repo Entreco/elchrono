@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-006 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/build, platform release, and configuration-control scopes; appointments and competence confirmation pending |
@@ -116,6 +116,10 @@ platform release approval are distinct gates.
 - Issue #93's Android build and AAB packaging tasks passed on 2026-11-26, but
   the resulting AAB is unsigned and no physical-device installation or launch
   was possible; see the linked test-protocol execution record.
+- PR #97 adds an Android CI job that is intended to upload an unsigned AAB
+  with checksum and source metadata. A successful hosted run and artifact
+  inspection are required before claiming that automation works; it does not
+  supply signing, install verification, or release approval.
 - iOS scaffold values are `1.0` and `1`; signing/archive/export, store
   delivery, and release verification are not established here.
 - Desktop executable-JAR packaging was observed in the macOS feasibility work,
@@ -159,3 +163,4 @@ conformity claim, or certification claim.
 | 0.1 | Propose build/version/artifact identification conventions for issue #38; document current scaffold values and unresolved platform packaging/release evidence. |
 | 0.2 | Recheck Android package identity, effective default SDK/version settings, permissions declaration, and unsigned AAB status for issue #93 without approving release values or support. |
 | 0.3 | Link the issue #93 Android configuration evidence to draft PR #97; required review and release decisions remain pending. |
+| 0.4 | Describe the proposed Android CI artifact and retain hosted execution, signing, and release-evidence gaps. |

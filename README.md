@@ -155,10 +155,12 @@ models; project policy permits only intentionally shared
 The CI workflow needs no repository secrets and requests only `contents: read`.
 
 `.github/workflows/ci.yml` runs for pull requests and pushes to `main` on
-`ubuntu-24.04` with Java 17. It discovers all declared modules, builds the JVM
-targets and browser Wasm target in separate invocations, and runs common,
-counter, design, settings, and localization JVM tests and checks. The exact CI
-commands are:
+`ubuntu-24.04` with Java 17. Its existing Linux job discovers all declared
+modules, builds the JVM and browser Wasm targets in separate invocations, and
+runs common, counter, design, settings, and localization JVM tests and checks.
+An independent Android job checks for the runner's installed Android platform
+37 and build tools 37.0.0, then builds and packages the Android app. The exact
+CI commands are:
 
 ```sh
 ./kotlin show modules
@@ -166,9 +168,19 @@ commands are:
 ./kotlin build -m browser
 ./kotlin test -p jvm -m common -m counter -m design -m settings -m localization
 ./kotlin check -m common -m counter -m design -m settings -m localization
+./kotlin build -m android
+./kotlin package -m android --variant release --format aab
 ```
 
-CI restores Kotlin Toolchain bootstrap and dependency downloads before module
+The Android job fails if its SDK prerequisites, build, packaging, unsigned
+signature check, or artifact upload fail. It does not install SDK components
+or accept licenses. On success it uploads an `android-unsigned-ci-aab-*`
+artifact containing the unsigned AAB, `SHA256SUMS`, and build metadata. The
+metadata records the actual checkout commit and, for pull requests, the
+separate PR head; the checkout may be a synthetic merge commit. The AAB is not
+a signed release candidate or directly installable package.
+
+The Linux job restores Kotlin Toolchain bootstrap and dependency downloads before module
 discovery and saves them after both builds succeed, before tests and checks.
 The workflow explicitly sets `KOTLIN_SHARED_CACHE_DIR` and
 `KOTLIN_CLI_BOOTSTRAP_CACHE_DIR` under the runner's temporary directory. It caches
@@ -210,9 +222,11 @@ branch, so its result remains pending. `./kotlin build -m android` also
 completed successfully on this macOS host with its installed Android SDK; no
 Android device launch was attempted.
 
-CI does not provision an Android SDK or run Android builds, emulator/device
-launches, or iOS builds. Android builds can be run on a suitably provisioned
-host with `./kotlin build -m android`; iOS compilation and simulator work
+CI relies on the hosted runner's Android SDK and does not run emulator/device
+launches or iOS builds. The Android workflow and uploaded artifact require a
+successful hosted run for verification; neither compilation nor packaging
+establishes device behavior or platform support. Android builds can also be run
+on a suitably provisioned host with `./kotlin build -m android`; iOS compilation and simulator work
 require macOS and Xcode. Physical-device installation may additionally require
 signing. CI cannot establish support for other desktop operating systems,
 Android TV, Apple TV, Wear OS, or watchOS; only the Android TV candidate is

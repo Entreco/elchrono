@@ -14,12 +14,16 @@ jobs:
     name: Linux build and checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      KOTLIN_SHARED_CACHE_DIR: ${{ runner.temp }}/kotlin-cache
-      KOTLIN_CLI_BOOTSTRAP_CACHE_DIR: ${{ runner.temp }}/kotlin-cache/cli
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Configure Kotlin download cache
+        env:
+          CACHE_DIR: ${{ runner.temp }}/kotlin-cache
+        run: |
+          echo "KOTLIN_SHARED_CACHE_DIR=$CACHE_DIR" >> "$GITHUB_ENV"
+          echo "KOTLIN_CLI_BOOTSTRAP_CACHE_DIR=$CACHE_DIR/cli" >> "$GITHUB_ENV"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -71,3 +75,78 @@ jobs:
 
       - name: Run checks
         run: ./kotlin check -m common -m counter -m design -m settings -m localization
+
+  android:
+    name: Android build and unsigned AAB
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Verify Android SDK prerequisites
+        run: |
+          if [[ -z "${ANDROID_HOME:-}" ]]; then
+            echo "::error::ANDROID_HOME is not set on the runner."
+            exit 1
+          fi
+          if [[ ! -f "$ANDROID_HOME/platforms/android-37.0/android.jar" && ! -f "$ANDROID_HOME/platforms/android-37/android.jar" ]]; then
+            echo "::error::Android SDK platform 37 is not installed."
+            exit 1
+          fi
+          if [[ ! -x "$ANDROID_HOME/build-tools/37.0.0/aapt2" ]]; then
+            echo "::error::Android SDK build tools 37.0.0 are not installed."
+            exit 1
+          fi
+
+      - name: Build Android application
+        run: ./kotlin build -m android
+
+      - name: Package unsigned Android App Bundle
+        run: ./kotlin package -m android --variant release --format aab
+
+      - name: Prepare CI artifact and source metadata
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          bundle=build/tasks/_android_bundleAndroid/gradle-project-release.aab
+          test -f "$bundle"
+          checkout_sha=$(git rev-parse HEAD)
+          if [[ "$checkout_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::Checked-out commit differs from the workflow commit."
+            exit 1
+          fi
+          signature=$(LC_ALL=C jarsigner -verify -verbose -certs "$bundle")
+          if ! grep -Fq 'jar is unsigned.' <<< "$signature"; then
+            echo "::error::Expected an unsigned CI bundle."
+            exit 1
+          fi
+          mkdir -p ci-android-aab
+          cp "$bundle" ci-android-aab/el-chrono-unsigned-ci.aab
+          (
+            cd ci-android-aab
+            sha256sum el-chrono-unsigned-ci.aab > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+          {
+            printf 'Purpose: unsigned CI artifact; not a release candidate\n'
+            printf 'Checked-out commit: %s\n' "$checkout_sha"
+            printf 'PR head commit: %s\n' "${PR_HEAD_SHA:-not a pull request}"
+            printf 'Workflow run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf 'Run attempt: %s\n' "$GITHUB_RUN_ATTEMPT"
+            printf 'Variant: release\nFormat: AAB\n'
+          } > ci-android-aab/build-metadata.txt
+
+      - name: Upload unsigned CI AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned-ci-aab-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-android-aab/
+          if-no-files-found: error

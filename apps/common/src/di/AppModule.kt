@@ -7,6 +7,7 @@ import nl.entreco.elchrono.core.persistence.SettingsStorage
 import nl.entreco.elchrono.core.persistence.DefaultSettingsRepository
 import nl.entreco.elchrono.core.persistence.platformSettingsRepository
 import nl.entreco.elchrono.defaultTimerSettings
+import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
@@ -34,7 +35,7 @@ private fun createAppModule(storage: SettingsStorage?) = module {
 }
 
 fun initApp(storage: SettingsStorage? = null, config: KoinAppDeclaration? = null) {
-    val application = org.koin.core.context.startKoin {
+    val application = startKoin {
         config?.invoke(this)
         modules(if (storage == null) appModule else createAppModule(storage))
     }
@@ -42,6 +43,3 @@ fun initApp(storage: SettingsStorage? = null, config: KoinAppDeclaration? = null
 }
 
 private var startupRepository: SettingsRepository? = null
-
-fun startupBackgroundArgb(): Long =
-    checkNotNull(startupRepository) { "Application is not initialized." }.load().settings.backgroundColorArgb

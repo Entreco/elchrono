@@ -166,6 +166,8 @@ run a separate `./kotlin test` step. The exact CI commands are:
 ./kotlin build -p jvm
 ./kotlin build -m browser
 ./kotlin check -m common -m counter -m design -m settings -m localization
+./kotlin build -m android
+./kotlin package -m android --variant release --format aab
 ```
 
 CI restores Kotlin Toolchain bootstrap and dependency downloads before module
@@ -185,11 +187,14 @@ limit. [Sonatype's consumption-limit guidance](https://central.sonatype.org/faq/
 explains that aggregate traffic, including
 [shared hosted-CI egress](https://central.sonatype.org/faq/429-shared-egress/),
 can trigger throttling. Caching reduces repeat downloads but does not guarantee
-that a cold cache or shared runner avoids limits. Allow a block to expire rather
-than repeatedly rerunning builds; do not disable checksum verification or switch
-between `repo1.maven.org` and `repo.maven.apache.org` as a bypass (both serve
-Maven Central). Persistent failures require provider/Sonatype investigation;
-a managed caching proxy is a separate infrastructure option.
+that a cold cache or shared runner avoids limits. The Kotlin Toolchain can retry
+dependency downloads internally before reporting a 429; CI stops on a failed
+command but does not guarantee an immediate stop on the first throttled
+response. Allow a block to expire rather than repeatedly rerunning builds; do
+not disable checksum verification or switch between `repo1.maven.org` and
+`repo.maven.apache.org` as a bypass (both serve Maven Central). Persistent
+failures require provider/Sonatype investigation; a managed caching proxy is a
+separate infrastructure option.
 
 Hosted cold-cache population and subsequent warm-cache restoration for this
 configuration remain unverified until the workflow runs. The earlier
@@ -210,9 +215,11 @@ branch, so its result remains pending. `./kotlin build -m android` also
 completed successfully on this macOS host with its installed Android SDK; no
 Android device launch was attempted.
 
-CI does not provision an Android SDK or run Android builds, emulator/device
-launches, or iOS builds. Android builds can be run on a suitably provisioned
-host with `./kotlin build -m android`; iOS compilation and simulator work
+CI relies on the hosted runner's Android SDK and does not run emulator/device
+launches or iOS builds. The Android workflow and uploaded artifact require a
+successful hosted run for verification; neither compilation nor packaging
+establishes device behavior or platform support. Android builds can also be run
+on a suitably provisioned host with `./kotlin build -m android`; iOS compilation and simulator work
 require macOS and Xcode. Physical-device installation may additionally require
 signing. CI cannot establish support for other desktop operating systems,
 Android TV, Apple TV, Wear OS, or watchOS; only the Android TV candidate is

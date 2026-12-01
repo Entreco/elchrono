@@ -1,20 +1,19 @@
 # Requirements traceability matrix
 
 Settings appearance review: [PR #76](https://github.com/Entreco/elchrono/pull/76).
-
 Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-003 |
-| Revision | 5.1 |
-| Current change review | No PR opened yet; human acceptance and required specialist review pending |
+| Revision | 5.7 |
+| Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Requirements and software-safety review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25); provider-feasibility trace update in [#36](https://github.com/Entreco/elchrono/issues/36); platform architecture trace update in [#39](https://github.com/Entreco/elchrono/issues/39) |
-| Review PR | Prior baselines: revision 1.4 in [PR #29](https://github.com/Entreco/elchrono/pull/29), revision 1.7 in [PR #30](https://github.com/Entreco/elchrono/pull/30), revision 1.8 in [PR #31](https://github.com/Entreco/elchrono/pull/31), revision 2.2 in [PR #32](https://github.com/Entreco/elchrono/pull/32), revision 2.3 in [PR #41](https://github.com/Entreco/elchrono/pull/41), revision 2.4 in [PR #49](https://github.com/Entreco/elchrono/pull/49), and revision 2.5 in [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); final exact-head acceptance pending |
+| Review PR | Prior baselines: revision 1.4 in [PR #29](https://github.com/Entreco/elchrono/pull/29), revision 1.7 in [PR #30](https://github.com/Entreco/elchrono/pull/30), revision 1.8 in [PR #31](https://github.com/Entreco/elchrono/pull/31), revision 2.2 in [PR #32](https://github.com/Entreco/elchrono/pull/32), revision 2.3 in [PR #41](https://github.com/Entreco/elchrono/pull/41), revision 2.4 in [PR #49](https://github.com/Entreco/elchrono/pull/49), and revision 2.5 in [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 evidence: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -24,8 +23,8 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 This matrix is the authoritative cross-reference between the intended-use
 source, product requirements, risks, design/usability evidence, and test
 protocol. Requirement statements live in
-[M2-DOC-001, revision 2.1](../product/requirements.md); acceptance criteria and
-procedures live in [M2-DOC-002, revision 3.0](../testing/test-protocol.md).
+[M2-DOC-001, revision 2.3](../product/requirements.md); acceptance criteria and
+procedures live in [M2-DOC-002, revision 3.6](../testing/test-protocol.md).
 Do not duplicate those statements or criteria here.
 
 The mappings below are initial and proposed. Design links are included when
@@ -35,20 +34,21 @@ actual evidence is recorded.
 | Source record | Revision | Relationship |
 |---|---|---|
 | [M1-DOC-002, intended use](../product/intended-use.md) | 1.2 candidate | Product purpose, roles, use, and limitations |
-| [M2-DOC-001, product requirements](../product/requirements.md) | 2.1 candidate | Independent-field implementation and focused JVM test coverage recorded; platform, accessibility, usability, risk review, and approval remain pending |
-| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.15 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
-| [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.12 candidate | Independent-field implementation and focused JVM tests linked; platform and human review remain pending |
-| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.0 candidate | Independent duration-field criteria, bounded JVM execution, and TV-emulator IME observations recorded; broader platform and human verification remain pending |
+| [M2-DOC-001, product requirements](../product/requirements.md) | 2.3 candidate | Adds startup background behavior; platform, accessibility, usability, risk review, and approval remain pending |
+| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.16 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
+| [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.13 candidate | Startup and settings-restoration risks linked; platform and human review remain pending |
+| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.6 candidate | Startup/restoration criteria plus Android build/package evidence; hosted CI, broader platform and human verification remain pending |
 | [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.5 candidate | Proposed duration input and Settings design; exact-head review pending |
-| [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.4 candidate | Future refinement review scope; no participant session authorized |
+| [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.6 candidate | Future refinement review scope; no participant session authorized |
 | [M2-DOC-006, usability findings and evidence status](../usability/usability-findings.md) | 1.2 candidate | Retrospective sessions and extended G06 redesign gap |
-| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 0.4 candidate | Retains shared Compose controls, records the remote-focus candidate, evidence limits, and no support commitment |
+| [M3-DOC-006, build/version/release conventions](../architecture/build-release-versioning.md) | 0.4 candidate | Records Android scaffold configuration, unsigned package evidence, and proposed CI artifact; release identity, support, and approval remain unresolved |
+| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 1.0 candidate | Retains shared Compose controls, records Android build/package evidence and its limits, and makes no support commitment |
 
 ## Traceability
 
 | Requirement | Intended-use source | Applicable risks | Design/usability evidence | Test protocol | Verification evidence |
 |---|---|---|---|---|---|
-| [REQ-001](../product/requirements.md#requirement-identification) | [Duration and supported waiting use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-004, RISK-005 | [Settings duration entry](../design/accessible-screen-flows-and-theme-prototypes.md#settings-screen); planned [U-03](../usability/usability-plan.md#tasks-and-neutral-prompts); session scope [M2-DOC-006](../usability/usability-findings.md#session-scope-and-evidence-provenance), gap G04 | [TP-REQ-001](../testing/test-protocol.md#test-cases) | Focused JVM unit and Desktop Compose tests cover all allowed durations and full-panel selection/replacement/deletion. Bounded Android TV-emulator IME observations cover numeric entry, deletion without dismissal, and intentional Done dismissal; see the [M2-DOC-002 correction record](../testing/test-protocol.md#tv-keyboard-selection-correction). Other platform keyboards/IME, physical remote operation, accessibility, supported-layout no-clipping and usability remain unverified. Existing common JVM test compilation and the earlier Wasm settings test-runner failure remain limitations. |
+| [REQ-001](../product/requirements.md#requirement-identification) | [Duration and supported waiting use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-004, RISK-005 | [Settings duration entry](../design/accessible-screen-flows-and-theme-prototypes.md#settings-screen); planned [U-03](../usability/usability-plan.md#tasks-and-neutral-prompts); session scope [M2-DOC-006](../usability/usability-findings.md#session-scope-and-evidence-provenance), gap G04 | [TP-REQ-001](../testing/test-protocol.md#test-cases) | Focused JVM unit and Desktop Compose tests cover field duration logic and selection/replacement/deletion. Bounded Android TV-emulator IME observations cover numeric entry, deletion without dismissal, and intentional Done dismissal; see the [M2-DOC-002 correction record](../testing/test-protocol.md#tv-keyboard-selection-correction). Keyboard-kind-dependent keypad behavior, other platform keyboards/IME, physical remote operation, accessibility, supported-layout no-clipping and usability remain unverified. Issue #80's Compose dependency probe blocks tvOS target configuration; see its [execution record](../testing/test-protocol.md#issue-80-apple-tv-target-feasibility). |
 | [REQ-002](../product/requirements.md#requirement-identification) | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | [Settings lifecycle and manual actions](../design/accessible-screen-flows-and-theme-prototypes.md#settings-screen); usability gaps G03/G04/G06 | [TP-REQ-002](../testing/test-protocol.md#test-cases) | Operator-reported passing JVM tests cover retained time, actual duration reset, manual pause, finished/initial state, About and lifecycle-stop intent. Zero idle priority and warning restoration require full platform/human review; see [execution record](../testing/test-protocol.md#one-shot-timer-and-manual-controls-candidate). |
 | [REQ-003](../product/requirements.md#requirement-identification) | [Remaining-time use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-002, RISK-005, RISK-006 | [Main states](../design/accessible-screen-flows-and-theme-prototypes.md#main-screen-and-states); gaps G04-G06 | [TP-REQ-003](../testing/test-protocol.md#test-cases) | Reported JVM state mapping and Compose interaction tests cover several action/state semantics. Zero after interruption renders idle without a warning; full visual matrix, screen-reader, device and human review remain pending. |
 | [REQ-004](../product/requirements.md#requirement-identification) | [Users and roles](../product/intended-use.md#users-population-and-roles); screen/content inventory is M2 product scope in [#22](https://github.com/Entreco/elchrono/issues/22) | RISK-004, RISK-005, RISK-006 | [Main, Settings, and About designs](../design/accessible-screen-flows-and-theme-prototypes.md#screen-flows); Settings overlay; owner-supplied logo; unavailable content remains a blocker; no v1 audio/volume controls | [TP-REQ-004](../testing/test-protocol.md#test-cases) | Prior About and browser checks do not verify the revised overlay. Required version/build, support, privacy, and licence sources remain unavailable, so TP-REQ-004 is blocked. Browser rendering, links, responsive no-clipping, keyboard, screen-reader, and integrated behavior remain unverified. See the #67 candidate execution record in M2-DOC-002. |
@@ -57,11 +57,12 @@ actual evidence is recorded.
 | [REQ-008](../product/requirements.md#requirement-identification) | [Offline use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio); future audio scope deferred | RISK-003 | Music and volume controls excluded from v1; future audio behavior requires separate review; [M3-DOC-003](../architecture/audio-provider-feasibility-findings.md) records feasibility constraints only | [TP-REQ-008](../testing/test-protocol.md#test-cases) | Network-independence test pending; v2 audio tests deferred |
 | [REQ-009](../product/requirements.md#requirement-identification) | [Exclusions and claims boundary](../product/intended-use.md#exclusions-and-claims-boundary) | RISK-006 | [About screen content](../design/accessible-screen-flows-and-theme-prototypes.md#about-screen); session gap G04 | [TP-REQ-009](../testing/test-protocol.md#test-cases) | Pending |
 | [REQ-010](../product/requirements.md#requirement-identification) | [Limitations](../product/intended-use.md#foreseeable-use-and-limitations) | RISK-001, RISK-005 | One-shot finished at zero and explicit Restart; usability gaps G04/G06 | [TP-REQ-010](../testing/test-protocol.md#test-cases) | Operator-reported passing JVM tests exercise all 1,440 durations, one completion event, no loop and full Restart, plus bounded Compose Restart interaction. Product, device and human review remain pending. |
-| [REQ-011](../product/requirements.md#requirement-identification) | [Roles and ordinary use](../product/intended-use.md#users-population-and-roles); TV viewing/input boundaries | RISK-005, RISK-006 | [TV priority and v1 boundary](../design/accessible-screen-flows-and-theme-prototypes.md#design-principles); shared controls with candidate remote focus; physical remote, readability, accessibility, and usability remain unverified | [TP-REQ-011](../testing/test-protocol.md#test-cases) | JVM simulated-input evidence is bounded; no Android TV device was used for this candidate. TP-REQ-011 remains blocked, Apple TV is unconfigured, and no TV support claim is made. See [issue #81 execution record](../testing/test-protocol.md#issue-81-android-tv-controls-candidate). |
+| [REQ-011](../product/requirements.md#requirement-identification) | [Roles and ordinary use](../product/intended-use.md#users-population-and-roles); TV viewing/input boundaries | RISK-005, RISK-006 | [TV priority and v1 boundary](../design/accessible-screen-flows-and-theme-prototypes.md#design-principles); shared controls with candidate remote focus; physical remote, readability, accessibility, and usability remain unverified | [TP-REQ-011](../testing/test-protocol.md#test-cases) | Android TV module build and APK generation succeeded, and JVM duration-field directional-key tests passed; the AVD lacks its Android TV system image and no device is connected, so install, launch, remote focus, and TV-renderer checks remain unverified. Apple TV remains unconfigured because the Compose dependencies lack tvOS variants. TP-REQ-011 remains blocked, and no TV support claim is made. See the [#81 Android TV](../testing/test-protocol.md#issue-81-android-tv-controls-candidate), [#82 verification](../testing/test-protocol.md#issue-82-tv-packaging-and-support-evidence), and [#80 Apple TV](../testing/test-protocol.md#issue-80-apple-tv-target-feasibility) execution records. |
 | REQ-012 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-004, RISK-005 | Settings personalization, 16-color palettes, distinct font choices, dot-free Ring track and dot-free detail-zero track; unrestricted-color visibility and human product/accessibility/risk review pending | TP-REQ-012 | Earlier JVM slider and browser observations do not establish acceptance of the expanded palette, new fonts or Ring slider. Platform font rendering, compact layout, keyboard/screen-reader behavior, and human review remain pending. |
 | REQ-013 | [Remaining-time use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-002, RISK-005 | [Detail mapping and actions](../design/accessible-screen-flows-and-theme-prototypes.md#m5-timer-scope-and-detail-mapping); G06 | TP-REQ-013 | Reported JVM Compose tests exercise actions at details 0–12, Tab/Enter, expanded overlay isolation and one compact large-font Restart; full visual matrix, screen readers and human review remain pending. |
 | REQ-014 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Full-duration preview, paused engine reset only for actual duration change and retained interruption | TP-REQ-014 | Reported JVM ViewModel tests cover changed duration, preview, appearance-only preservation and storage failure. Zero idle priority and warning restoration, complete persistence/platform and human verification require review. |
 | REQ-015 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-005 | Stationary Timer, sliding glass panels and native blur; no-clipping, fallback and assistive-tech evidence pending | TP-REQ-015 | Platform rendering, back gestures, focus and human review remain pending |
+| REQ-016 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Quiet startup fallback and validated restored background; system-owned surfaces may differ | TP-REQ-016 | JVM persistence tests and platform compilation do not establish launch-frame behavior. Platform runtime, accessibility, usability, and human risk review remain pending. |
 
 For REQ-002/003/010/014/015 and RISK-001/RISK-002/RC-002-1, the
 [configuration recreation candidate](../testing/test-protocol.md#configuration-recreation-refactor-candidate)
@@ -72,6 +73,11 @@ evidence; common JVM compilation is blocked by the pre-existing TV test signatur
 mismatch. Actual Activity retention, rotation, focus, scroll and no-clipping
 delivery remain unverified. No control effectiveness or human acceptance is
 inferred from compilation or domain results.
+
+Issue #93's [Android build and unsigned AAB execution record](../testing/test-protocol.md#issue-93-android-mobile-release-readiness-evidence)
+is configuration and packaging evidence only. It does not verify any behavioral
+requirement or establish Android platform support; device, accessibility,
+lifecycle, and release evidence remain pending.
 
 ## Reverse coverage
 
@@ -108,12 +114,14 @@ rationale.
 
 | Risk | Linked requirements |
 |---|---|
-| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014 |
-| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014 |
-| RISK-003 | REQ-008; REQ-010 if audio is added in v2 |
-| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014 |
-| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015 |
+| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014, REQ-016, REQ-018, REQ-022 |
+| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014, REQ-016, REQ-018, REQ-021, REQ-022 |
+| RISK-003 | REQ-008, REQ-019, REQ-021, REQ-022; REQ-010 if audio is added in v2 |
+| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014, REQ-016, REQ-017 |
+| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-019 |
 | RISK-006 | REQ-003, REQ-004, REQ-009, REQ-011 |
+| RISK-007 | REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-023 |
+| RISK-008 | REQ-018, REQ-020, REQ-021, REQ-022, REQ-023 |
 
 | Planned test | Linked requirement |
 |---|---|
@@ -131,6 +139,14 @@ rationale.
 | TP-REQ-013 | REQ-013 |
 | TP-REQ-014 | REQ-014 |
 | TP-REQ-015 | REQ-015 |
+| TP-REQ-016 | REQ-016 |
+| TP-REQ-017 | REQ-017 |
+| TP-REQ-018 | REQ-018 |
+| TP-REQ-019 | REQ-019 |
+| TP-REQ-020 | REQ-020 |
+| TP-REQ-021 | REQ-021 |
+| TP-REQ-022 | REQ-022 |
+| TP-REQ-023 | REQ-023 |
 
 REQ-007 was retired before approval and is not an active requirement; it has
 no planned test. No test result is implied by these planned links.
@@ -184,7 +200,7 @@ resolve usability evidence gaps.
 ## Evidence and limitations
 
 The intended-use record and M1 risk assessment have unresolved review gates.
-The RISK-001 through RISK-006 mappings are proposed links, not evidence of
+The RISK-001 through RISK-008 mappings are proposed links, not evidence of
 implemented controls. The product owner has explicitly accepted the unprotected
 Settings exposure for v1, but RISK-004 acceptability remains undetermined
 pending competent review. M2-DOC-006 records facilitator-reported
@@ -266,3 +282,9 @@ test procedures or acceptance criteria in this matrix.
 | 4.9 | Trace proposed independent duration entry to tests, usability and risk review; retain implementation and verification gaps. |
 | 5.0 | Record the independent-field implementation candidate and focused JVM test results; retain platform, accessibility, usability, risk-review, and approval gaps. |
 | 5.1 | Trace TV IME selection and deletion corrections to full-panel regression tests and bounded emulator observations; retain platform, accessibility, usability, and approval gaps. |
+| 5.2 | Align traceability to the keyboard-kind-dependent REQ-001 input rule and record the Apple TV target blocker and pending platform verification. |
+| 5.3 | Record issue #82 Android TV APK-build and bounded JVM input evidence while retaining blocked device verification, Apple TV integration, and human-review gaps. |
+| 5.4 | Trace startup appearance and settings restoration to REQ-016 and TP-REQ-016; retain platform and human-review gaps. |
+| 5.5 | Link Android configuration and build/package evidence to platform/release records without claiming requirement verification, platform support, or release readiness. |
+| 5.6 | Link the issue #93 Android execution record and source documents to draft PR #97; verification and release gaps remain explicit. |
+| 5.7 | Trace the proposed Android CI build and artifact to platform records without claiming hosted execution or behavioral verification. |

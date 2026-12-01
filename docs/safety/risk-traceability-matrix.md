@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | M1-DOC-009 |
-| Revision | 1.12 |
-| Current change review | [PR #78](https://github.com/Entreco/elchrono/pull/78); human acceptance and required specialist review pending |
+| Revision | 1.14 |
+| Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Software-safety review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -18,7 +18,7 @@ Lifecycle status is derived from the branch and PR context; see
 ## Purpose and use
 
 This matrix links the scenarios and proposed controls in
-[M1-DOC-004 revision 1.15](risk-assessment.md#risk-analysis) to intended-use
+[M1-DOC-004 revision 1.17](risk-assessment.md#risk-analysis) to intended-use
 sources, assessment assumptions, and planned verification. Each risk and
 follow-up is owned by the product owner, @Entreco. The M2
 [requirements traceability matrix](requirements-traceability-matrix.md) is the
@@ -26,7 +26,7 @@ authoritative location for requirement-to-risk-to-test links. This M1 matrix
 does not establish that controls are implemented, verified, or effective, or
 that residual risks are acceptable.
 
-The source is [M1-DOC-002 revision 1.2](../product/intended-use.md); its
+The source is [M1-DOC-002 revision 1.3](../product/intended-use.md); its
 exact-revision approval evidence remains unresolved. Focused JVM tests cover
 counter and settings-domain behavior, but do not establish control effectiveness
 or product verification. Update each row with relevant test/review, result,
@@ -49,6 +49,11 @@ thickness, and cue interpretation to TP-REQ-003/013/015. Pure JVM tests and
 bounded browser observations do not establish comprehension, control
 effectiveness, or risk acceptance; human review remains pending.
 
+Issue #95 adds TP-REQ-016 startup and persisted-background checks to
+RISK-001, RISK-002, RISK-004 and RISK-005, alongside TP-REQ-014 for
+settings restoration and storage failures. System-owned transitions,
+real-device behavior and human risk review remain unverified.
+
 Each risk ID links to the assessment table; the
 [control tables](risk-assessment.md#risk-controls) identify the proposed
 controls and their intended effects. Product-level verification remains
@@ -63,6 +68,8 @@ establishes control effectiveness or residual-risk acceptability.
 | [RISK-004](risk-assessment.md#risk-analysis) | [Users and roles](../product/intended-use.md#users-population-and-roles) | Settings and new timer actions are accessible without a caregiver gate; unintended changes and resets may alter a wait. | TP-REQ-002/005/014 and caregiver usability/risk review of open access, duration edits and manual actions. | Reported JVM tests exercise manual actions and duration changes, not their consequences for users. No protection, control effectiveness or risk acceptance claimed. |
 | [RISK-005](risk-assessment.md#risk-analysis) | [Waiting and limitations](../product/intended-use.md#foreseeable-use-and-limitations) | Icon-only actions at detail 0, finished/idle distinction and stale warning need evaluation; unrestricted colors may impair visibility. | TP-REQ-003/013/015: all details/states, focus, accessible names, overlay isolation, clipping and supported inputs; human usability and risk review. | Reported JVM tests exercise actions across details, Tab/Enter, overlay isolation and one compact large-font layout. Zero idle priority, screen readers, complete device matrix, human review and effectiveness remain pending. |
 | [RISK-006](risk-assessment.md#risk-analysis) | [Limitations](../product/intended-use.md#foreseeable-use-and-limitations); [exclusions and claims](../product/intended-use.md#exclusions-and-claims-boundary) | Safety-critical timing and authoritative deadline reliance are excluded. Serious harm is plausible if misused, not a supported use; its likelihood is unmeasured and requires reviewer confirmation. Actual use and public claims have not been observed. | Review requirements, user-facing content, and product claims against intended-use exclusions before release; assess changes against the [qualification record](../regulatory/qualification-and-classification.md) and this risk. Include About's intended-use/limitations copy and all owner-provided content, and the TV target/claims boundary when scope changes. | About copy is aligned to the candidate ordinary-waiting boundary and required content gaps are disclosed; no control or claim review is verified, and required owner sources plus human review remain pending. |
+| [RISK-007](risk-assessment.md#v2-remote-control-risk-scenarios), RC-007-1/2/3 | [Proposed v2 roles](../product/intended-use.md#proposed-v2-role-separation) | Unauthorized enrollment, impersonation, lost devices, OS/provider bypass or credential exposure; trust boundaries and assumptions need review. | TP-REQ-017/018/020/023; threat modeling, security/privacy review, revocation/recovery and platform testing. | Pending; no control, test, severity or residual-risk acceptance established. |
+| [RISK-008](risk-assessment.md#v2-remote-control-risk-scenarios), RC-008-1/2/3 | [Proposed v2 roles](../product/intended-use.md#proposed-v2-role-separation) | Wrong target, stale or conflicting commands, failed connectivity or unconfirmed playback can mislead caregivers or disturb the wait. | TP-REQ-018/020/021/022/023; multiple-device, command freshness, provider/lifecycle and caregiver usability review. | Pending; no command or media behavior, control effectiveness or residual-risk acceptance established. |
 
 For RISK-001/RISK-002 and RC-002-1, misclassifying configuration recreation as
 backgrounding can stop a valid wait and require an unnecessary Restart. The
@@ -102,3 +109,5 @@ interruption or process-death/reboot recovery policy or establish effectiveness.
 | 1.10 | Trace approved zero idle priority and retained interruption; keep human and platform review pending. |
 | 1.11 | Trace recreation continuity and genuine-background discrimination to RC-002-1 and bounded refactor evidence; retain blocked device and human verification. |
 | 1.12 | Trace the independent-field implementation and focused JVM tests to TP-REQ-001; retain platform, accessibility, usability, and risk-review gaps. |
+| 1.13 | Trace startup background and settings restoration to TP-REQ-014/016 and retain runtime and risk-review gaps. |
+| 1.14 | Trace proposed v2 remote-access and command-state scenarios to candidate controls and pending verification without claiming risk acceptance. |

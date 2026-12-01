@@ -7,14 +7,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.0 |
-| Current change review | No PR opened yet; human acceptance and required specialist review pending |
+| Revision | 3.6 |
+| Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25) |
-| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); final exact-head acceptance pending |
+| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 evidence: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -22,7 +22,7 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 ## Purpose and limits
 
 This protocol contains planned test procedures and acceptance criteria for
-[M2-DOC-001, revision 2.1, Product requirements](../product/requirements.md).
+[M2-DOC-001, revision 2.4, Product requirements](../product/requirements.md).
 The exact source revisions and requirement-to-source, risk, design, usability,
 and test relationships are identified in the
 [requirements traceability matrix](../safety/requirements-traceability-matrix.md).
@@ -38,7 +38,7 @@ hours. No accessibility conformance baseline is selected by this protocol.
 
 | Test ID | Requirement | Procedure | Acceptance criteria |
 |---|---|---|---|
-| TP-REQ-001 | [REQ-001](../product/requirements.md#requirement-identification) | Exercise each field independently via platform text input; test focus selection, keyboard navigation, replacement, cursor and deletion, empty input, paste, non-digits, overlength edits, carry, clamping, recreation and no app keypad at compact and expanded sizes. Test all whole-minute durations and real platform keyboard and TV remote operation where available. | Every positive duration from 00:01 through 24:00 and idle 00:00 is representable. Empty means zero immediately; field input is limited and clamped as specified, 60 minutes carries an hour, and the total never exceeds 24:00. Single-digit editing and blur padding follow REQ-001. Rejected or unchanged edits do not change or reset the setting; actual changes save and reset under REQ-002. Fields are independently focusable and operable without clipping; no app keypad is shown. Earlier sequential-entry tests do not verify these criteria. Focused JVM implementation tests pass; platform input, accessibility, remote results and usability remain pending until observed. |
+| TP-REQ-001 | [REQ-001](../product/requirements.md#requirement-identification) | Exercise each field independently via platform text input when `KeyboardKind` is Physical or Virtual; test focus selection, keyboard navigation, replacement, cursor and deletion, empty input, paste, non-digits, overlength edits, carry, clamping and recreation. When it is None, test on-screen keypad selection of Hours/Minutes, digit entry, Clear/Delete, carry/clamping, focus and remote operation. Test all whole-minute durations and capability changes at compact and expanded sizes. | Every positive duration from 00:01 through 24:00 and idle 00:00 is representable. Empty means zero immediately; field input is limited and clamped as specified, 60 minutes carries an hour, and the total never exceeds 24:00. Single-digit editing and blur padding follow REQ-001. The app keypad is absent for Physical/Virtual and present for None; keypad actions edit only the selected field, remain reachable, and do not expose keyboard-based entry when none is available. Rejected or unchanged edits do not change or reset the setting; actual changes save and reset under REQ-002. Fields and keypad are operable without clipping. Earlier sequential-entry tests do not verify these criteria. Focused JVM implementation tests pass; capability reporting, platform input, accessibility, remote results and usability remain pending until observed. |
 | TP-REQ-002 | [REQ-002](../product/requirements.md#requirement-identification) | Use injected time to test running, manually paused, finished, initial positive, zero and interrupted states; open Settings, visit About and close via icon and Back. Exercise actual valid duration changes, unchanged values, appearance-only edits and invalid drafts; advance time while Settings is open. Inject lifecycle stop while Settings retains running intent. | Running pauses without losing time; About return does not resume; closing resumes only retained running intent with remaining time or new full duration after a valid duration change. Changed valid duration immediately resets the engine paused; appearance-only, invalid and unchanged edits do not. Manually paused stays paused; finished stays zero unless duration changes, which prepares paused full duration requiring Resume. Initial positive configuration does not auto-start and offers Resume; zero is idle with no enabled action. Stop during Settings revokes resume and shows interruption. Settings alone never clears interruption. |
 | TP-REQ-003 | [REQ-003](../product/requirements.md#requirement-identification) | For all four shapes and details 0-12 inspect running, paused, finished, idle and interrupted states, progress, accessible names, stale warning, compact/expanded layouts, keyboard, touch and screen-reader output. Trigger lifecycle interruption including while Settings holds running intent. | States and progress are distinguishable without color alone; no clock face or time of day is shown. Detail 0 has no visible Timer text but has accessible icon actions and distinct idle/interrupted cues. Higher details show interruption warning and remaining time. No automatic interruption recovery; explicit Restart clears warning and starts full duration. All shape geometry, Clock labels and Fan bounds remain correct and unclipped. Human review of comprehension and platform delivery remains required. |
 | TP-REQ-004 | [REQ-004](../product/requirements.md#requirement-identification) | Inspect Main, Settings, and About against their required v1 content. At compact and expanded widths confirm Settings overlays Timer; resize across the breakpoint while About is open. Verify the official logo's scaling and accessible name, actual version/build metadata, approved support/privacy/licence information and link destinations, intended-use/limitations copy, navigation back to Settings and Timer, keyboard operation, and screen-reader labels. | Main includes the selected timer visualization. Settings overlays Timer on compact and expanded windows; duration and theme controls are present, with no v1 music or volume controls. About contains all REQ-004 content from authoritative sources; the logo preserves its aspect ratio and is accessible, links work, navigation is correct, and content is readable and not clipped or obscured. A missing source or required item is explicitly recorded as a gap and makes this test blocked, not passed. |
@@ -47,11 +47,72 @@ hours. No accessibility conformance baseline is selected by this protocol.
 | TP-REQ-008 | [REQ-008](../product/requirements.md#requirement-identification) | For v1, run the timer with network unavailable. Defer audio-failure and playback checks until a v2 music integration is approved and implemented. | Timer operation and remaining-time presentation do not depend on network connectivity. No v1 music integration or playback-failure behavior is claimed. The v2 audio criteria require review before that scope begins. |
 | TP-REQ-009 | [REQ-009](../product/requirements.md#requirement-identification) | Review application screens, About content, and external product claims against intended-use exclusions. | No content presents the app as a clock, guarantees a deadline, makes medical claims, or presents it for safety-critical timing. Conflicts in intended purpose, functionality, claims, or markets are escalated before affected work continues. |
 | TP-REQ-010 | [REQ-010](../product/requirements.md#requirement-identification) | With controllable time, test all 1,440 positive durations just before, at and after zero; delay a tick beyond multiple durations, poll repeatedly, pause at boundary and restart. | Zero is clamped, finished is distinct from idle, ticking stops and completion is reported exactly once; no auto-restart or negative remainder occurs. Restart starts the full configured duration. No result is implied by this planned case. |
-| TP-REQ-011 | [REQ-011](../product/requirements.md#requirement-identification) | On each configured target, operate Main, Settings, and About using its supported remote/controller focus model; verify visible focus, predictable navigation, readability at ordinary viewing distance, and non-colour-only cues. Attempt target packaging and lifecycle checks. | Android TV and Apple TV controls are operable without touch, focus is visible and predictable, and content remains readable and complete at the agreed viewing distance. Record target configuration and verification before claiming support; an unconfigured target or unavailable device makes the test blocked, not passed. |
+| TP-REQ-011 | [REQ-011](../product/requirements.md#requirement-identification) | On each configured target, operate Main, Settings, and About using its supported remote/controller focus model, including every Timer action, Settings control, and keypad control; verify visible focus, predictable navigation, readability at ordinary viewing distance, and non-colour-only cues. For transient controls, leave the Timer and Settings actions idle for 10 seconds, then use remote/controller input to reveal them; verify the revealing input does not activate a control and subsequent input can focus and select. Attempt target packaging and lifecycle checks. | Android TV and Apple TV controls are operable without touch, focus is visible and predictable, and content remains readable and complete at the agreed viewing distance. Timer action and Settings controls fade out after 10 seconds and reappear on remote/controller interaction; the reveal-only input does not also activate a control. Record target configuration and verification before claiming support; an unconfigured target or unavailable device makes the test blocked, not passed. |
 | TP-REQ-012 | [REQ-012](../product/requirements.md#requirement-identification) | Enumerate detail levels 0-12 in both directions and select colors/fonts across shape changes and temporary hidden controls. Inspect Settings text, input font, accents and Detail track at zero and nonzero; exercise pointer, keyboard and assistive-technology value changes. For each foreground preset inspect focused fields. Inspect matching and low-contrast foreground/background combinations. For each text-color preset inspect the Settings, close and About-back icons and selected swatches, including a swatch matching the text color. | Every detail level and color/font choice is reachable, shape changes do not erase selections, and no contrast restriction or warning is introduced. Applicable Settings colors and font update immediately. App-bar icons and selected swatch checks use the selected text color; the check's backing has at least 4.5:1 contrast against the check for each opaque text-color preset, and the swatch remains recognizable and accessible. At zero the Detail track has no ticks or end dot but retains the thumb, label, value and discrete range; above zero its marks return. Independent keyboard focus remains available. Record visibility limitations for low-contrast combinations and obtain human accessibility and risk review; do not treat unrestricted colors as proof of contrast. |
 | TP-REQ-013 | [REQ-013](../product/requirements.md#requirement-identification) | Enumerate all shapes, states and details 0-12; test action names, roles, input activation, focus, clipping, and overlay/exit-animation isolation at compact and expanded sizes. Inspect zero and finished separately. | At detail 0 no Timer text, boundaries or Clock labels appear; action icons have localized accessible names, running shows Pause, paused shows Resume, and finished/interrupted show Restart. At 1-12 Restart is visibly labeled; stale warning and remaining text appear as applicable. Hidden Timer controls cannot be focused or activated under overlays. Clock has N evenly spaced duration labels and no boundaries; other shapes have N equal segments, including one at detail 1. Fan stays centered and unclipped. Idle zero has no enabled action or completion semantics. Human review remains pending. |
 | TP-REQ-014 | [REQ-014](../product/requirements.md#requirement-identification) | Test full-duration preview, actual valid duration changes, unchanged values, appearance edits, invalid drafts, persistence, reopen and read/save failures across paused, running-intent, finished and interrupted states. | Preview updates immediately; only an actual valid duration change resets the engine paused to full. Preview does not advance it or clear interruption. Invalid drafts retain last valid preview and show an error; invalid/stale storage defaults safely with surfaced error; failures are not reported as saves. Reopen restores settings, not countdown continuity. Overlay need not expose a sharp preview. |
 | TP-REQ-015 | [REQ-015](../product/requirements.md#requirement-identification) | Measure Timer and panel bounds before, during and after both directions, including interruption, reversal and resizing. Inspect Settings and About at compact and expanded widths, and exercise back, predictive-back cancellation, labels, focus, semantics, scrolling, reduced motion and clipping. Check glass and native blur on supported renderers and fallbacks, including Android below API 31 and API 32. | One full-window Timer remains stationary. Both panels enter from and exit to the left; About overlays Settings. Compact panels fill the width and expanded panels do not exceed 440 dp. Controls remain sharp, labeled and reachable; hidden layers do not leak semantics or focus. Record renderer-specific blur, glass and fallbacks rather than inferring them from compilation. |
+| TP-REQ-016 | [REQ-016](../product/requirements.md#requirement-identification) | On every configured target, record cold and warm starts, first run, full process restart, and recreation with default, saved dark and saved light backgrounds. Record first visible system-owned and app-owned frames; corrupt or deny storage and observe feedback. Confirm all settings restore and the previous countdown does not resume or start. | App-owned startup surfaces match the validated background as early as supported; configurable system-owned surfaces use the dark default. A static system-to-selected-color transition is allowed and recorded. First run or invalid/unavailable storage uses the default; storage errors are visible. Restart does not recover or auto-start a countdown. Unavailable targets or missing recordings are blocked, not passed. |
+
+### Proposed v2 verification
+
+These are planned candidate cases for
+[REQ-017 through REQ-023](../product/requirements.md#proposed-v2-user-needs),
+not executed tests or approved complete specifications. Final device pairs,
+threat model, commissioning, offline/revocation policy, timing transitions,
+media behavior and numerical usability/range targets require owner and
+specialist review. Record build, device/OS/browser, network conditions,
+provider version and outcomes; unavailable prerequisites are blocked, not
+passed. Do not use real credentials, patient data or identifiable logs in
+repository evidence.
+
+| Test ID | Proposed procedure | Candidate acceptance criteria |
+|---|---|---|
+| TP-REQ-017 | Try all patient-facing Settings entry paths and unauthorized configuration changes, including supported navigation and external-app/OS escape paths, on each target; exercise approved caregiver access. | Patient-facing app paths do not provide caregiver Settings or accept unauthorized changes; authorized access works as specified. OS/provider escape limitations are recorded and must not be presented as enforced containment. |
+| TP-REQ-018 | Attempt each timer and media action as an unauthorized user, then as an authorized caregiver across running, paused, finished, idle and interrupted states. | Unauthorized actions are rejected without changing state; authorized actions follow reviewed state-transition rules. Unspecified transitions block acceptance. |
+| TP-REQ-019 | Use each supported patient input and assistive method to find and adjust volume; try navigating from that control to Settings and caregiver-only actions. | Volume is operable and labeled for the supported target without granting caregiver access; no unsupported system-volume capability is claimed. |
+| TP-REQ-020 | Pair approved devices and operate from representative locations outside the room on each supported target/network, including denied permissions and failed discovery. | The intended display can be selected and controlled under the reviewed supported conditions; failure is visible. Distance, wall/network setup and success thresholds must be specified before results can establish coverage. |
+| TP-REQ-021 | With authorized provider test accounts and supported apps, request music/video; cover missing app, denied authorization, unavailable content, app switching, lifecycle changes and return to the timer. | Confirmed playback is distinguished from request submission, rejection and unknown status. Actual timer state, visibility and interruption match reviewed rules; unsupported provider/target pairs are not called successful. |
+| TP-REQ-022 | Disconnect the local network and internet separately; inject rejected, dropped, delayed and duplicate commands and provider failures while using controllable timer time. | The caregiver sees failure or unknown rather than false success; timer operation and remaining-time presentation do not depend on internet or music. Reconnection does not silently apply stale actions; the exact conflict and expiry rules require review. |
+| TP-REQ-023 | Exercise enrollment, untrusted discovery, wrong-display selection, spoofed peers, tampered/replayed traffic, unauthorized devices, credential loss and revocation, with local disconnection and recovery. Conduct a separate security review and observe representative non-technical caregiver tasks. | Unauthenticated or unauthorized commands and replay attempts cannot change protected state in the reviewed threat model; revocation and recovery follow the approved policy. Caregivers can complete reviewed tasks within agreed measures; absent threat-model, usability thresholds or evidence blocks acceptance. |
+
+No v2 test, security assessment, platform support, usability validation or
+control effectiveness is claimed by this table.
+
+### Issue #95 startup candidate evidence
+
+On the local macOS host with Kotlin Toolchain 0.13.0 and Xcode 27.2:
+
+- `./kotlin test -p jvm -m persistence` passed 13 tests, including a new
+  Java Preferences instance restoring a complete record, an access-denial
+  failure, and backing-store read/write
+  failure. `./kotlin test -p iosSimulatorArm64 -m persistence` passed the
+  shared cases and two isolated NSUserDefaults cases; linker cache warnings
+  were emitted. These are not app process-restart tests.
+- `./kotlin test -p iosSimulatorArm64 -m common --include-classes
+  'nl.entreco.elchrono.AppViewModelTest'` passed, including a fresh-engine
+  test showing that saved settings restore while a previous running countdown
+  does not. This exercises an in-memory storage stub, not OS process restart.
+- `./kotlin build -m browser -m desktop -m android -m androidtv` and
+  `./kotlin build -m ios -p iosSimulatorArm64` succeeded. An iPhone 18 Pro
+  iOS 27.0 simulator launch rendered the default timer; a settled screenshot
+  sampled `#151517` through the lower edge after the shared Scaffold fix.
+  The first launch attempt and one destination lookup failed; later retries
+  succeeded. A later launch with an NSUserDefaults command-line argument for
+  valid light settings rendered `#F7F7F2` through the screen edges; an invalid
+  argument rendered `#151517`. These arguments simulate stored records and do
+  not verify durable saves, first frames, or physical-device behavior.
+  Desktop launched a window on macOS. A headless Chrome 158 screenshot captured
+  the dark browser loading surface, but not the rendered timer or a saved
+  background; startup-frame behavior remains unverified.
+- `./kotlin check -m persistence -m common` failed because pre-existing common
+  JVM tests refer to missing `AppBackgroundEffect` and `onAppBackgrounded`
+  APIs. The same references and absent definitions are present on the base
+  branch. `./kotlin check -m persistence` completed successfully.
+- No Android or Android TV device was connected. Cold and warm launch
+  recordings, saved-color reload, failed-storage UI behavior, lifecycle
+  recreation, non-recovery of a prior countdown, accessibility and human risk
+  review remain open on relevant targets. TP-REQ-014/016 are not passed.
 
 For TP-REQ-003 and TP-REQ-013, inspect the centered remaining-time glass
 surface at detail 1-12 across all four themes, one-minute and 24-hour values,
@@ -256,6 +317,59 @@ renderer or a physical remote. Android TV installation, launch, remote/D-pad
 operation, focus visibility, lifecycle, screen-reader behavior, viewing-distance
 readability, and packaging remain unverified. TP-REQ-011 remains blocked, not
 passed; no Android TV support claim is made.
+
+### Issue #82 TV packaging and support evidence
+
+On 2026-11-25, the local environment was macOS 26.6.2 (arm64), Kotlin Toolchain
+0.13.0, Android command-line tools 20.0, ADB 37.0.0-14910828, and Android
+emulator 37.1.11.0. `./kotlin show modules` listed the `androidtv` module.
+`./kotlin build -m androidtv` completed successfully and generated
+`build/tasks/_androidtv_buildAndroidDebug/gradle-project-debug.apk`. The first
+build attempt exposed missing Compose focus/key imports and focus-manager
+access in Settings duration fields; these were corrected before the successful
+rerun.
+
+`./kotlin test -p jvm -m settings` passed all 31 tests, including a new
+directional-key test that moves between duration fields only at their outer
+edges. This JVM result does not verify Android TV rendering or remote input.
+`emulator -list-avds` listed `Television_4K`, but `avdmanager list avd`
+reported that the profile could not load because its Android TV arm64-v8a
+system image is missing. `adb devices -l` listed no connected devices. The APK
+was not installed or launched; Main, Settings, About, transient controls,
+remote focus, lifecycle, viewing-distance readability, and accessibility were
+not exercised on a TV target.
+
+The Apple TV target remains unconfigured: the current Compose UI dependency
+graph has no tvOS variants, as recorded under [issue #80](#issue-80-apple-tv-target-feasibility).
+No Apple TV package, launch, or remote-focus behavior was verified. TP-REQ-011
+therefore remains blocked, not passed, for TV support evidence. Accessibility,
+usability, risk, and other required human reviews remain pending; no TV support
+claim is made.
+
+### Issue #80 Apple TV target feasibility
+
+On 2026-11-25, local tooling showed Xcode 27.2 (build 27B52), tvOS and
+tvOS Simulator SDK 27.2, tvOS 27.2 simulator runtime, and two Apple TV 4K
+(4th generation) simulator devices. This establishes local SDK/runtime
+availability only.
+
+`./kotlin show modules` listed no Apple TV/tvOS launcher. The existing Compose
+modules declare iOS but not tvOS. `./kotlin build -p tvosSimulatorArm64 -m common`
+reported `WARN Nothing to build` and `Build successful`; because no module
+declares that target, this is not a tvOS compilation result.
+
+For a bounded dependency probe, `tvosSimulatorArm64` was temporarily added to
+`core/design/module.yaml`, then
+`./kotlin build -p tvosSimulatorArm64 -m design` failed dependency resolution:
+Compose animation 1.12.1, foundation 1.12.1, material3 1.12.0-alpha03, UI
+1.12.1, and components-resources 1.12.1 do not publish a tvOS simulator
+variant. The temporary target edit was reverted. No tvOS launcher was built,
+packaged, or launched; no remote focus or transient-control behavior was
+implemented or verified. The tvOS simulator runtime/device is available, but
+the current shared Compose UI dependency graph blocks this target. Do not
+replace the framework or create a separate native UI without a separately
+reviewed architecture decision. TP-REQ-011 and issue #80 remain blocked, not
+passed; Apple TV support is not claimed.
 
 
 ### Settings palette, fonts and Ring slider candidate
@@ -566,6 +680,46 @@ exceptions were already noted in the baseline. This is not a full protocol
 pass: all shapes, colors, fallback renderers, invalid-draft updates, physical
 input, screen readers, no-clipping across sizes and human review remain open.
 
+### Issue #93 Android mobile release-readiness evidence
+
+This execution record captures build and packaging evidence only. It does not
+verify timer requirements, establish Android support, or satisfy the physical-
+device and release gates in issue #93.
+
+| Field | Observed value |
+|---|---|
+| Source revision | `8b62299f99f3262fab0b7e9d44c1a624f6bb52ed` (`feat/93-android-release-readiness`; clean at execution) |
+| Host and toolchain | macOS 26.7.3 build 25G342, arm64; Kotlin Toolchain 0.13.0 (`abc7a5f`, 2026-10-01); Android command-line tools 20.0, ADB 37.0.0-14910828, emulator 37.1.11.0 |
+| Effective Android settings | Application ID and namespace `nl.entreco.elchrono`; user-visible label `El Chrono`; `minSdk 24`, `compileSdk 37`, `targetSdk 37`, build tools 37.0.0, `versionCode 1`, `versionName unspecified`; signing disabled. SDK/version values are toolchain defaults, not approved release decisions. |
+| Manifest permissions | No `<uses-permission>` declaration in `apps/mobile/android/src/AndroidManifest.xml`; the merged package manifest was not inspected. |
+
+| Check | Exact command | Result |
+|---|---|---|
+| Android build | `./kotlin build -m android` | Passed from the feature worktree. |
+| Release-format package task | `./kotlin package -m android --format aab` | Passed using the default release variant; produced an unsigned AAB, not a signed release candidate. |
+| Package signature | `jarsigner -verify -verbose -certs build/tasks/_android_bundleAndroid/gradle-project-release.aab` | `jar is unsigned.` No release signing configuration or credentials were used. |
+| Device inventory | `adb devices -l`; `emulator -list-avds`; `avdmanager list avd` | No connected devices. The only AVD is `Television_4K`, which cannot load because its Android TV system image is missing; it is not an Android phone/tablet test target. |
+
+The local AAB at
+`build/tasks/_android_bundleAndroid/gradle-project-release.aab` had SHA-256
+`dcd3c22d77c0bf105021383f7c87230363b94969ee2b676769e87ca782c216c2` during
+this run. The artifact remains a local build output and is not included in the
+repository or PR.
+
+No approved minimum Android version or product version is established. The
+unsigned AAB was not installed or launched. Physical-device install/update,
+runtime behavior, touch and accessibility, lifecycle/recovery, offline
+operation, privacy and licence content, and the per-platform release decision
+remain unverified. `sdkmanager --list_installed` did not return a usable package
+inventory in this environment; the successful build/package and effective
+settings above do not establish device coverage or platform support.
+
+PR #97 adds an Android CI job to run `./kotlin build -m android` and
+`./kotlin package -m android --variant release --format aab`, and to upload the
+unsigned AAB with checksum and source metadata. Hosted execution and artifact
+inspection are pending until a specific workflow run is checked. These commands
+do not verify the device or behavioral acceptance criteria above.
+
 ## Revision history
 
 | Revision | Change |
@@ -600,3 +754,9 @@ input, screen readers, no-clipping across sizes and human review remain open.
 | 2.8 | Replace duration-entry acceptance criteria with the proposed independent-field behavior; retain historical results and pending platform verification. |
 | 2.9 | Record focused JVM verification of the independent-field implementation; retain platform, accessibility, usability, and human-review gaps. |
 | 3.0 | Record the TV IME selection correction, full-panel regression coverage, and bounded Android TV-emulator input observations; retain integrated-test and platform-review limitations. |
+| 3.1 | Make duration-entry verification conditional on keyboard availability and record the tvOS Compose dependency blocker, installed simulator evidence, and pending Apple TV verification without claiming support. |
+| 3.2 | Record issue #82 Android TV APK generation, the missing AVD image and absent connected target, bounded JVM duration-field focus testing, and blocked target/human verification without claiming support. |
+| 3.3 | Add startup-background and settings-restoration criteria and bounded local evidence; retain platform and human-review blockers. |
+| 3.4 | Record issue #93 Android build and unsigned AAB evidence, effective scaffold settings, and blocked physical-device/release verification without claiming support or readiness. |
+| 3.5 | Link the issue #93 execution record to draft PR #97; human acceptance and required reviews remain pending. |
+| 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |

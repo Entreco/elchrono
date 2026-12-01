@@ -5,7 +5,7 @@ Settings appearance review: [PR #76](https://github.com/Entreco/elchrono/pull/76
 | Field | Value |
 |---|---|
 | Document ID | M1-DOC-004 |
-| Revision | 1.15 |
+| Revision | 1.17 |
 | Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -84,6 +84,14 @@ semantics, detail representations, and storage-read/save failures. These
 scenarios remain covered through RISK-004 and RISK-005; no post-control risk
 rating or acceptability disposition is claimed until implementation and
 human review evidence are available.
+
+Issue #95 adds startup review scope: a static system launch surface may differ
+from the user's chosen color, and a storage failure or stale value may produce
+an unexpected appearance or duration. Under RISK-001, RISK-002, RISK-004 and
+RISK-005, verify that failures are surfaced, a restarted process does not
+restore or start a countdown, and transitions do not interfere with use.
+Platform first-frame observations and qualified human review remain pending;
+no risk reduction or acceptance is inferred.
 
 The current timer redesign adds review scope for mistaken Pause/Resume/Restart
 actions, accidental restart and duration resets, Settings-held running intent,
@@ -205,6 +213,7 @@ They are proposed for this assessment and require competent review.
 | HAZ-04 | A caregiver-configured setting changes without the caregiver's knowledge. |
 | HAZ-05 | The presentation is interpreted differently from the configured remaining time or actual state. |
 | HAZ-06 | An ordinary-waiting timer is treated as an authoritative or safety-critical timing system. |
+| HAZ-07 | Caregiver or provider credentials or associated information are exposed to an unauthorized party. |
 
 ## Harms
 
@@ -218,6 +227,7 @@ likelihood or severity has been verified.
 | HARM-02 | Disruption of an ordinary wait, including unnecessary extension, interruption, or premature action. |
 | HARM-03 | Discomfort or distress from unexpected or excessive audio. |
 | HARM-04 | Serious harm from reliance on the timer for a consequential or safety-critical purpose outside its intended use. |
+| HARM-05 | Unauthorized disclosure or misuse of caregiver credentials, provider accounts, or associated information. |
 
 ## Risk analysis
 
@@ -239,6 +249,18 @@ ownership, intended-use trace, and planned verification are in the
 | RISK-004 | In v1, a patient can open Settings without a caregiver-protection mechanism and change duration or theme, intentionally or unintentionally. | [HAZ-04](#hazards) | The person waiting or caregiver relies on a timer whose configuration no longer matches the intended wait. | [HARM-01](#harms), [HARM-02](#harms) | 2 | 2 | 4 (Medium) | Confusion, distress, or an unexpectedly shortened or extended ordinary wait. | [RC-004-1](#risk-controls). | Pending | Pending | Pending | Not assessed; no access-control mechanism is credited. | Product-owner acceptance of this bounded v1 exposure is recorded; no control effectiveness, risk reduction, or post-control score is claimed. |
 | RISK-005 | Progress or timer states cannot be distinguished because of color-only information, ambiguous shapes or motion, insufficient contrast, inaccessible or crowded Clock duration labels, clipped Fan geometry, misunderstood state cues, or misunderstood icon-only actions and state cues at detail 0. | [HAZ-05](#hazards) | The person waiting or caregiver incorrectly believes the wait has ended, remains running, or has been interrupted. | [HARM-01](#harms), [HARM-02](#harms) | 2 | 2 | 4 (Medium) | Confusion, distress, unnecessary waiting, or premature action in an ordinary wait. | [RC-005-1 to RC-005-3](#risk-controls). | Pending | Pending | Pending | Not assessed; controls unverified. | Undetermined; qualified review required. |
 | RISK-006 | A user relies on the timer for medication, a procedure, emergency response, a deadline guarantee, or another consequential action despite the exclusion. | [HAZ-06](#hazards) | A user acts, delays action, or omits another required timing or safety system based on the display or completion state. | [HARM-04](#harms) | 3 | 2 | 6 (High) | Serious harm is plausible in this out-of-scope use. | [RC-006-1 to RC-006-2](#risk-controls). | Pending | Pending | Pending | Not assessed; controls unverified. | Undetermined; qualified review and disposition required. |
+| RISK-007 | In proposed v2, unauthorized pairing, impersonation, interception, replay, a lost caregiver device, or bypass through another app or OS grants unauthorized access to settings, timer/media actions or credentials. | [HAZ-04](#hazards), [HAZ-07](#hazards) | An unauthorized party changes the experience or gains access to provider or caregiver information. | [HARM-01](#harms), [HARM-02](#harms), [HARM-03](#harms), [HARM-05](#harms) | Pending | Pending | Pending | Unauthorized changes or disclosure may affect the wait, sensory experience, or privacy; severity and likelihood require qualified assessment. | [RC-007-1 to RC-007-3](#risk-controls). | Pending | Pending | Pending | Not assessed; controls unverified. | Undetermined; security, privacy and risk review required. |
+| RISK-008 | In proposed v2, an ambiguous target, conflicting caregivers, delayed or stale command, disconnected device or unconfirmed provider action leads to unintended or falsely reported settings, timer or media state. | [HAZ-01](#hazards), [HAZ-02](#hazards), [HAZ-03](#hazards), [HAZ-04](#hazards) | A caregiver or person waiting relies on the wrong display or a state that did not actually take effect. | [HARM-01](#harms), [HARM-02](#harms), [HARM-03](#harms) | Pending | Pending | Pending | Confusion, disrupted waiting or an unexpected sensory event; severity and likelihood require qualified assessment. | [RC-008-1 to RC-008-3](#risk-controls). | Pending | Pending | Pending | Not assessed; controls unverified. | Undetermined; risk and usability review required. |
+
+### V2 remote-control risk scenarios
+
+RISK-007 and RISK-008 are proposed future-scope scenarios, not findings of
+exploitable vulnerabilities or changes to the v1 RISK-004 disposition.
+Future video, external-app switching and patient volume also extend review of
+RISK-001 through RISK-003 and RISK-005. The
+[threat assessment](../architecture/caregiver-remote-control-feasibility.md#threat-and-failure-scenarios)
+records trust boundaries and assumptions; no severity, control effectiveness,
+residual risk or acceptability is inferred.
 
 ## Risk controls
 
@@ -294,6 +316,22 @@ Individual effects cannot be added to calculate the overall post-control score.
 |---|---|---|
 | RC-006-1 | Keep intended-use limits and claims consistent, exclude consequential timing from claims, and provide relevant limitations in product information. | Likelihood: seek to reduce reliance in out-of-scope situations; warnings alone do not ensure correct use. |
 | RC-006-2 | Escalate conflicting actual use, functions, or claims before affected work continues and reassess qualification when needed. | Likelihood: seek to prevent unresolved scope conflicts from continuing; effectiveness depends on detection and action. |
+
+### RISK-007 controls
+
+| ID | Proposed control | Intended effect and rationale |
+|---|---|---|
+| RC-007-1 | Define trusted enrollment, authenticated display and caregiver identity, authorized commands, replay protection, secure credential storage and appropriate rate limiting. | Intended to prevent impersonation, unauthorized changes and account exposure; design and effectiveness remain unverified. |
+| RC-007-2 | Define loss, replacement, revocation and secure recovery, including disconnected devices and existing provider grants. | Intended to bound continued access after loss or role change; no recovery or offline-revocation behavior is selected. |
+| RC-007-3 | Assess external provider apps, OS UI and physical controls for access bypass; minimize personal data and avoid collecting provider credentials. | Intended to prevent unsupported containment assumptions and limit exposure; platform and privacy review remain pending. |
+
+### RISK-008 controls
+
+| ID | Proposed control | Intended effect and rationale |
+|---|---|---|
+| RC-008-1 | Identify and confirm the intended display and define simultaneous-caregiver conflict handling. | Intended to reduce wrong-target and conflicting changes; human and technical verification pending. |
+| RC-008-2 | Distinguish accepted, applied, rejected, failed and unknown outcomes; define command freshness and reconnection behavior. | Intended to prevent stale actions and false success; no protocol or timeout is selected. |
+| RC-008-3 | Keep timer behavior independent of media and internet; assess provider-app switching, volume and interruption recovery. | Intended to prevent media or network failure from silently misrepresenting timer state; target-specific verification pending. |
 
 ## Product decisions and risk rationale
 
@@ -382,3 +420,5 @@ they are not waived by this initial assessment.
 | 1.13 | Exclude configuration recreation from genuine interruption and identify unnecessary stopped waits under RC-002-1; retain platform, UX and risk-review gaps. |
 | 1.14 | Add risk review scope for proposed independent duration entry, immediate changes, carry, clamping and platform input; no risk disposition is inferred. |
 | 1.15 | Record the independent-field implementation candidate and focused JVM test coverage; retain platform, usability, and risk-review gaps without inferring control effectiveness or acceptance. |
+| 1.16 | Add startup transitions and native settings restoration to risk-review scope; retain platform and human-review gaps. |
+| 1.17 | Add proposed v2 unauthorized-access and remote-command risks and candidate controls; retain all ratings, effectiveness and acceptance as pending. |

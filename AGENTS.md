@@ -249,10 +249,14 @@ includes JVM tests) for common, counter, design, settings, and localization:
 ./kotlin build -p jvm
 ./kotlin build -m browser
 ./kotlin check -m common -m counter -m design -m settings -m localization
+./kotlin build -m android
+./kotlin package -m android --variant release --format aab
 ```
 
-This workflow does not provision an Android SDK or validate Android builds,
-emulator/device launches, or iOS builds. See the root README for the local
+The Android job checks the hosted runner's installed SDK and uploads an
+unsigned AAB, its checksum, and source metadata. A hosted run must verify the
+workflow; this is not a signed release candidate or device verification. It
+does not validate emulator/device launches or iOS builds. See the root README for the local
 workflow and platform prerequisites. Keep configuration in the repository's
 YAML module model and version catalog; supply machine-specific paths through
 the local shell or CI environment. Never commit credentials, signing keys,

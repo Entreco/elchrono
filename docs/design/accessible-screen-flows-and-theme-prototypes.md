@@ -7,7 +7,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-004 |
-| Revision | 3.6 |
+| Revision | 3.7 |
 | Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -18,6 +18,25 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
+
+## Proposed v2 role-separated flows
+
+The following are design questions, not a prototype or changes to v1.
+The patient-facing surface retains an understandable timer and accessible
+volume control, but not caregiver Settings, timer actions or media controls.
+An authorized caregiver uses a separate interface or a reviewed protected
+on-device path; remote-only and protected-local alternatives remain open.
+
+Explore a simple, accessible sequence: initiate authorized enrollment;
+identify and confirm the intended display without exposing patient identity;
+request only necessary permissions; show connection and actual timer state;
+change settings or request timer/media actions; and distinguish applied,
+failed and unknown outcomes. Provide reviewed paths for loss, revocation,
+network failure and recovery without an implicit unprotected fallback.
+Evaluate external video obscuring the timer, provider/OS controls and
+patient volume access before selecting behavior. Screen-reader, touch,
+keyboard, TV remote, non-technical caregiver and representative patient
+review are pending. See [M3-DOC-009](../architecture/caregiver-remote-control-feasibility.md).
 
 ## Purpose and limits
 
@@ -421,3 +440,4 @@ PR.
 | 3.4 | Preserve navigation, drafts, scroll and running intent through configuration recreation; retain actual delivery and UX-review gaps. |
 | 3.5 | Describe the proposed independent duration fields and platform text input; retain implementation and verification gaps. |
 | 3.6 | Clarify D-09's keyboard-kind-dependent duration input: use platform text input for Physical/Virtual and the on-screen keypad for None; retain tvOS integration, accessibility, and verification gaps. |
+| 3.7 | Add proposed v2 role-separated interaction and secure recovery review scope without changing the v1 prototype or claiming usability evidence. |

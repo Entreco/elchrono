@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | M1-DOC-002 |
-| Revision | 1.2 |
-| Current change review | [PR #78](https://github.com/Entreco/elchrono/pull/78); human acceptance and required specialist review pending |
+| Revision | 1.3 |
+| Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Intended-use/product-boundary and software-safety scopes: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -53,6 +53,20 @@ v1.
 Patient-account requirements, the degree of supervision, and the precise
 population and use contexts require review. No patient account or identifiable
 patient data is part of this proposed use.
+
+### Proposed v2 role separation
+
+The owner proposes that an authorized caregiver control settings, timer actions
+and optional media from nearby, including outside the room, while the person
+waiting retains accessible volume control. This is future scope, not a
+description of v1 protection or implemented playback. A separate caregiver
+interface and protected local access remain alternatives. No patient account
+or identifiable patient data is proposed. See
+[v2 needs](requirements.md#proposed-v2-user-needs) and
+[feasibility assessment](../architecture/caregiver-remote-control-feasibility.md).
+The actual v2 functions, claims, use environments and markets must be reviewed
+against the existing non-medical qualification and standards-applicability
+assessments before affected work proceeds; a conflict must be escalated.
 
 ## Care environments and supported situations
 
@@ -146,8 +160,9 @@ Selection for assessment does not authorize distribution.
 - [M1 milestone scope and completion gate](https://github.com/Entreco/elchrono/milestone/1)
 - [Foundation evidence index](../governance/document-control.md#foundation-evidence-index)
 
-M2-DOC-001 defines REQ-001 through REQ-010, with REQ-007 retired and not
-reusable. M1-DOC-004 defines RISK-001 through RISK-006. The exact-revision
+M2-DOC-001 defines REQ-001 through REQ-023, with REQ-007 retired and not
+reusable and REQ-017 through REQ-023 proposed for v2. M1-DOC-004 defines
+RISK-001 through RISK-008, with RISK-007/008 proposed for v2. The exact-revision
 review and approval status for these records is recorded in their review PRs;
 link applicable identifiers and source sections from the traceability matrix.
 
@@ -193,3 +208,4 @@ link applicable identifiers and source sections from the traceability matrix.
 | 1.0 | Clarify v1 intended use and exclusions: no music, completion sound, or in-app volume controls; align Settings/completion/interruption scope with the M2 v1 decisions and preserve offline-verification limitations. |
 | 1.1 | Align intended-use behavior with one-shot completion, Settings intent and explicit interruption restart; retain review gaps. |
 | 1.2 | Distinguish configuration recreation from genuine background interruption without expanding countdown recovery or intended use. |
+| 1.3 | Record the proposed v2 caregiver/patient role separation and qualification reassessment trigger without changing the v1 intended-use baseline. |

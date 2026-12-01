@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-006 |
-| Revision | 1.2 |
-| Current change review | [PR #78](https://github.com/Entreco/elchrono/pull/78); human acceptance and required specialist review pending |
+| Revision | 1.3 |
+| Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Product usability, accessibility, and safeguarding/privacy review: @Entreco, designated by the product owner on 2026-11-19; exact-revision acceptance pending |
@@ -16,6 +16,15 @@ Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
 
 ## Purpose and evidence boundary
+
+On 2026-11-26 the product owner relayed positive client feedback about the
+hosted browser demonstration and requests for protected Settings, remote
+caregiver operation and music/video. This is a reported product input, not a
+recorded usability session or a validated finding. No representative caregiver
+or patient evidence for the proposed v2 workflow, security, access recovery,
+volume or provider playback is available. See the
+[proposed v2 needs](../product/requirements.md#proposed-v2-user-needs) and
+[review plan](usability-plan.md#proposed-v2-role-separation-review).
 
 Gap G06 also covers the new Pause/Resume/Restart actions, icon-only detail 0,
 finished versus idle, retained Settings running intent, immediate valid-duration
@@ -177,3 +186,4 @@ themselves establish completed validation.
 | 1.0 | Extend G06 to the latest appearance/preview/geometry/thickness refinements; retain the absence of new participant or human-review evidence. |
 | 1.1 | Record that the revised status policy and absent detail-0 running/paused distinction have no participant or human-review evidence. |
 | 1.2 | Extend evidence gaps to revised timer actions and Settings transitions without altering historical observations. |
+| 1.3 | Record the reported client input and absence of v2 role-separation and remote-operation usability evidence. |

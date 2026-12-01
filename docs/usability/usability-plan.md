@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-005 |
-| Revision | 1.6 |
+| Revision | 1.7 |
 | Current change review | No PR opened yet; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -19,11 +19,11 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 
 This plan describes a proposed, safeguarded usability review of El Chrono's
 screen and timer-visualization prototypes. It is grounded in the proposed
-[requirements register, M2-DOC-001 revision 2.3](../product/requirements.md),
-the [test protocol, M2-DOC-002 revision 3.3](../testing/test-protocol.md), the
-[requirements traceability matrix, M2-DOC-003 revision 5.4](../safety/requirements-traceability-matrix.md),
-the [screen-flow and theme-prototype record, M2-DOC-004 revision 3.6](../design/accessible-screen-flows-and-theme-prototypes.md),
-and [risk assessment, M1-DOC-004 revision 1.16](../safety/risk-assessment.md).
+[requirements register, M2-DOC-001 revision 2.4](../product/requirements.md),
+the [test protocol, M2-DOC-002 revision 3.4](../testing/test-protocol.md), the
+[requirements traceability matrix, M2-DOC-003 revision 5.5](../safety/requirements-traceability-matrix.md),
+the [screen-flow and theme-prototype record, M2-DOC-004 revision 3.7](../design/accessible-screen-flows-and-theme-prototypes.md),
+and [risk assessment, M1-DOC-004 revision 1.17](../safety/risk-assessment.md).
 The product owner approved the four demo visualizations for the v1 theme
 selector; this plan does not claim their usability or representative-user
 preference.
@@ -173,6 +173,28 @@ you want us to know?” Allow “nothing,” “not sure,” or no response. Rec
 questions raised and unresolved interpretations without prompting toward
 positive feedback.
 
+### Proposed v2 role-separation review
+
+After safeguarding, privacy and recruitment approval, plan neutral,
+uncoached tasks with non-technical caregivers and representative people
+waiting. Ask caregivers to enroll a device, identify the intended display
+among multiple candidates, operate from outside the room, change settings,
+request timer and available media actions, interpret failure or unknown
+status, and describe recovery after a phone is lost or access is revoked.
+Include denied permissions, unavailable discovery/network and conflicting
+caregivers without providing real credentials. Ask patient participants to
+interpret timer states, find and use volume, and explain what they can do
+when media or the timer changes. Review readable, unclipped presentation and
+supported assistive inputs; use appropriate accommodations and consent.
+
+Record task completion, assistance, errors and participants' understanding
+under the existing privacy rules. Define participant coverage, supported
+environment and measurable criteria with reviewers before acceptance; no
+session, target threshold or preference is implied by this plan.
+Link [REQ-017 through REQ-023](../product/requirements.md#proposed-v2-user-needs),
+[RISK-007/008](../safety/risk-assessment.md#v2-remote-control-risk-scenarios)
+and [TP-REQ-017 through TP-REQ-023](../testing/test-protocol.md#proposed-v2-verification).
+
 ## Feedback handling and evidence
 
 Use only a participant code and role category in working notes. Do not record
@@ -240,3 +262,4 @@ iteration, not validation of caregiver workflows or waiver of M2 gates.
 | 1.4 | Align product, test, traceability, and risk references with the current independent-field implementation candidate; all participant review remains pending. |
 | 1.5 | Align the requirement, protocol, traceability, and design references with keyboard-kind-dependent duration entry; plan neutral review of the no-keyboard keypad without claiming usability evidence. |
 | 1.6 | Align requirements, protocol, traceability, and risk references with the startup-background candidate; no usability session is authorized. |
+| 1.7 | Plan unperformed v2 caregiver/patient role, onboarding, recovery, remote-control and volume review; do not infer representative evidence. |

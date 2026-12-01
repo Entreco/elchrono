@@ -197,11 +197,14 @@ limit. [Sonatype's consumption-limit guidance](https://central.sonatype.org/faq/
 explains that aggregate traffic, including
 [shared hosted-CI egress](https://central.sonatype.org/faq/429-shared-egress/),
 can trigger throttling. Caching reduces repeat downloads but does not guarantee
-that a cold cache or shared runner avoids limits. Allow a block to expire rather
-than repeatedly rerunning builds; do not disable checksum verification or switch
-between `repo1.maven.org` and `repo.maven.apache.org` as a bypass (both serve
-Maven Central). Persistent failures require provider/Sonatype investigation;
-a managed caching proxy is a separate infrastructure option.
+that a cold cache or shared runner avoids limits. The Kotlin Toolchain can retry
+dependency downloads internally before reporting a 429; CI stops on a failed
+command but does not guarantee an immediate stop on the first throttled
+response. Allow a block to expire rather than repeatedly rerunning builds; do
+not disable checksum verification or switch between `repo1.maven.org` and
+`repo.maven.apache.org` as a bypass (both serve Maven Central). Persistent
+failures require provider/Sonatype investigation; a managed caching proxy is a
+separate infrastructure option.
 
 Hosted cold-cache population and subsequent warm-cache restoration for this
 configuration remain unverified until the workflow runs. The earlier

@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-003 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Provider/platform feasibility, privacy, licensing/policy, and accessibility scopes; appointments and competence confirmation pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#36](https://github.com/Entreco/elchrono/issues/36) |
-| Review PR | [PR #49](https://github.com/Entreco/elchrono/pull/49); required reviews and human acceptance pending |
+| Review PR | Prior baseline: [PR #49](https://github.com/Entreco/elchrono/pull/49); no PR opened yet for this change; required reviews and human acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -46,6 +46,34 @@ desktop JVM proof is macOS-only. Android and iOS are configured targets, but
 there is no provider integration or provider test evidence. TV and watch
 launchers are unconfigured and unverified, with no usable local test target
 recorded in M3-DOC-002.
+
+## Proposed v2 remote use of installed apps
+
+The 2026-11-26 owner direction prefers using existing provider apps for
+caregiver-requested music or video on the patient device. Spotify's official
+[Android](https://developer.spotify.com/documentation/android) and
+[iOS](https://developer.spotify.com/documentation/ios) App Remote
+documentation describes authorized control of the Spotify app on those
+platforms. It does not establish a cross-device caregiver-phone-to-patient-TV
+integration. Initial iOS authorization requires internet and a physical
+device for the Spotify app. Eligibility, scopes, account ownership,
+permission, licensing and device routing require provider review and tests.
+
+The reviewed [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference)
+controls an embedded visible player, not an installed YouTube app. An official
+installed-app remote-start mechanism for the proposed target pairs has not
+been established. Neither installed-app detection nor a deep link alone
+demonstrates authorized remote playback or a confirmed playback result.
+
+Provider-app switching may hide the timer, cause a lifecycle interruption,
+expose provider or OS controls, or fail because of policy, authentication,
+network, subscription or platform limitations. No behavior, continuity, or
+return-to-timer outcome is selected or verified. The
+[v2 assessment](caregiver-remote-control-feasibility.md) records target and
+security questions; REQ-021/022 are proposed in
+[M2-DOC-001](../product/requirements.md#proposed-v2-user-needs). Preserve
+timer independence and explicit failure reporting. Recheck provider terms and
+obtain privacy, licensing/policy and platform review before implementation.
 
 ## Provider findings
 
@@ -290,3 +318,4 @@ platforms before an implementation or release decision.
 | Revision | Change |
 |---|---|
 | 0.1 | Record issue #36 provider/platform feasibility, background/audio constraints, data-flow implications, sources, and unresolved review gates without implementing playback or selecting behavior. |
+| 0.2 | Add the proposed installed-app and remote-video direction, distinguish Spotify mobile App Remote and YouTube embedding from unverified cross-device control, and retain policy and runtime gaps. |

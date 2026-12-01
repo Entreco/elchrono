@@ -114,12 +114,14 @@ rationale.
 
 | Risk | Linked requirements |
 |---|---|
-| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014, REQ-016 |
-| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014, REQ-016 |
-| RISK-003 | REQ-008; REQ-010 if audio is added in v2 |
-| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014, REQ-016 |
-| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016 |
+| RISK-001 | REQ-001, REQ-002, REQ-003, REQ-010, REQ-013, REQ-014, REQ-016, REQ-018, REQ-022 |
+| RISK-002 | REQ-002, REQ-003, REQ-013, REQ-014, REQ-016, REQ-018, REQ-021, REQ-022 |
+| RISK-003 | REQ-008, REQ-019, REQ-021, REQ-022; REQ-010 if audio is added in v2 |
+| RISK-004 | REQ-002, REQ-004, REQ-005, REQ-006, REQ-012, REQ-014, REQ-016, REQ-017 |
+| RISK-005 | REQ-002, REQ-003, REQ-004, REQ-006, REQ-010, REQ-011, REQ-012, REQ-013, REQ-014, REQ-015, REQ-016, REQ-019 |
 | RISK-006 | REQ-003, REQ-004, REQ-009, REQ-011 |
+| RISK-007 | REQ-017, REQ-018, REQ-019, REQ-020, REQ-021, REQ-023 |
+| RISK-008 | REQ-018, REQ-020, REQ-021, REQ-022, REQ-023 |
 
 | Planned test | Linked requirement |
 |---|---|
@@ -138,6 +140,13 @@ rationale.
 | TP-REQ-014 | REQ-014 |
 | TP-REQ-015 | REQ-015 |
 | TP-REQ-016 | REQ-016 |
+| TP-REQ-017 | REQ-017 |
+| TP-REQ-018 | REQ-018 |
+| TP-REQ-019 | REQ-019 |
+| TP-REQ-020 | REQ-020 |
+| TP-REQ-021 | REQ-021 |
+| TP-REQ-022 | REQ-022 |
+| TP-REQ-023 | REQ-023 |
 
 REQ-007 was retired before approval and is not an active requirement; it has
 no planned test. No test result is implied by these planned links.
@@ -191,7 +200,7 @@ resolve usability evidence gaps.
 ## Evidence and limitations
 
 The intended-use record and M1 risk assessment have unresolved review gates.
-The RISK-001 through RISK-006 mappings are proposed links, not evidence of
+The RISK-001 through RISK-008 mappings are proposed links, not evidence of
 implemented controls. The product owner has explicitly accepted the unprotected
 Settings exposure for v1, but RISK-004 acceptability remains undetermined
 pending competent review. M2-DOC-006 records facilitator-reported

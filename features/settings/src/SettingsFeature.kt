@@ -176,7 +176,6 @@ fun SettingsScreen(
     onShowAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val focusManager = LocalFocusManager.current
     var entry by rememberSaveable(stateSaver = DurationFieldEntrySaver) {
         mutableStateOf(DurationFieldEntry.fromDuration(initialSettings.duration))
     }
@@ -187,6 +186,7 @@ fun SettingsScreen(
         mutableStateOf(TextFieldValue(initialSettings.duration.minutes.toString().padStart(2, '0')))
     }
     var focusedField by remember { mutableStateOf<DurationField?>(null) }
+    val focusManager = LocalFocusManager.current
     // TV IMEs can send a collapsed cursor selection while opening, before the first edit.
     var replaceOnNextEdit by remember { mutableStateOf<DurationField?>(null) }
     val currentFocusedField = rememberUpdatedState(focusedField)
@@ -264,8 +264,8 @@ fun SettingsScreen(
                     // Remote/arrow Right leaves Hours only at its end, keeping caret movement inside it.
                     .onPreviewKeyEvent { event ->
                         event.type == KeyEventType.KeyDown && event.key == Key.DirectionRight &&
-                                hoursValue.selection.max == hoursValue.text.length &&
-                                focusManager.moveFocus(FocusDirection.Right)
+                            hoursValue.selection.max == hoursValue.text.length &&
+                            focusManager.moveFocus(FocusDirection.Right)
                     }
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused) {
@@ -311,8 +311,8 @@ fun SettingsScreen(
                     // Remote/arrow Left leaves Minutes only at its start, keeping caret movement inside it.
                     .onPreviewKeyEvent { event ->
                         event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft &&
-                                minutesValue.selection.min == 0 &&
-                                focusManager.moveFocus(FocusDirection.Left)
+                            minutesValue.selection.min == 0 &&
+                            focusManager.moveFocus(FocusDirection.Left)
                     }
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused) {

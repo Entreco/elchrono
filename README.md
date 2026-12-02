@@ -155,33 +155,23 @@ models; project policy permits only intentionally shared
 The CI workflow needs no repository secrets and requests only `contents: read`.
 
 `.github/workflows/ci.yml` runs for pull requests and pushes to `main` on
-`ubuntu-24.04` with Java 17. Its existing Linux job discovers all declared
-modules, builds the JVM and browser Wasm targets in separate invocations, and
-runs common, counter, design, settings, and localization JVM tests and checks.
-An independent Android job checks for the runner's installed Android platform
-37 and build tools 37.0.0, then builds and packages the Android app. The exact
-CI commands are:
+`ubuntu-24.04` with Java 17. It discovers all declared modules, builds the JVM
+targets and browser Wasm target in separate invocations, and runs checks for
+common, counter, design, settings, and localization. `./kotlin check` runs the
+built-in `tests` check, which includes those modules' JVM tests, so CI does not
+run a separate `./kotlin test` step. The exact CI commands are:
 
 ```sh
 ./kotlin show modules
 ./kotlin build -p jvm
 ./kotlin build -m browser
-./kotlin test -p jvm -m common -m counter -m design -m settings -m localization
 ./kotlin check -m common -m counter -m design -m settings -m localization
 ./kotlin build -m android
 ./kotlin package -m android --variant release --format aab
 ```
 
-The Android job fails if its SDK prerequisites, build, packaging, unsigned
-signature check, or artifact upload fail. It does not install SDK components
-or accept licenses. On success it uploads an `android-unsigned-ci-aab-*`
-artifact containing the unsigned AAB, `SHA256SUMS`, and build metadata. The
-metadata records the actual checkout commit and, for pull requests, the
-separate PR head; the checkout may be a synthetic merge commit. The AAB is not
-a signed release candidate or directly installable package.
-
-The Linux job restores Kotlin Toolchain bootstrap and dependency downloads before module
-discovery and saves them after both builds succeed, before tests and checks.
+CI restores Kotlin Toolchain bootstrap and dependency downloads before module
+discovery and saves them after both builds succeed, before checks.
 The workflow explicitly sets `KOTLIN_SHARED_CACHE_DIR` and
 `KOTLIN_CLI_BOOTSTRAP_CACHE_DIR` under the runner's temporary directory. It caches
 only `.m2.cache`, `download.cache`, and `cli`; workspace build outputs, extracted

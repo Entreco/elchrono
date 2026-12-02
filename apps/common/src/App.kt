@@ -100,10 +100,8 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 @Preview
-fun App(onBackgroundChanged: (Long) -> Unit = {}) {
-    ElChronoTheme {
-        AppContent(onBackgroundChanged = onBackgroundChanged)
-    }
+fun App() {
+    ElChronoTheme { AppContent() }
 }
 
 @Composable
@@ -169,7 +167,7 @@ internal fun AppContent(
                         else -> null
                     }
                     event.type == KeyEventType.KeyDown &&
-                        direction != null && focusManager.moveFocus(direction)
+                            direction != null && focusManager.moveFocus(direction)
 
                 },
             containerColor = Color(state.settings.backgroundColorArgb),

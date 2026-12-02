@@ -87,6 +87,50 @@ jobs:
           KOTLIN_SHARED_CACHE_DIR: ${{ runner.temp }}/kotlin-cache
           KOTLIN_CLI_BOOTSTRAP_CACHE_DIR: ${{ runner.temp }}/kotlin-cache/cli
 
+  desktop:
+    name: Desktop build and checks (${{ matrix.os_name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            os_name: Linux
+            wrapper: ./kotlin
+            kotlin_shell: bash
+          - os: windows-2022
+            os_name: Windows
+            wrapper: kotlin.bat
+            kotlin_shell: pwsh
+          - os: macos-14
+            os_name: macOS
+            wrapper: ./kotlin
+            kotlin_shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Record hosted runner versions
+        shell: ${{ matrix.kotlin_shell }}
+        run: |
+          java -version
+          ${{ matrix.wrapper }} show modules
+
+      - name: Build desktop application
+        shell: ${{ matrix.kotlin_shell }}
+        run: ${{ matrix.wrapper }} build -m desktop
+
+      - name: Run JVM checks
+        shell: ${{ matrix.kotlin_shell }}
+        run: ${{ matrix.wrapper }} check -m common -m counter -m design -m settings -m localization
+
   android:
     name: Android build and unsigned AAB
     runs-on: ubuntu-24.04

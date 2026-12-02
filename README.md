@@ -154,12 +154,16 @@ models; project policy permits only intentionally shared
 `.idea/codeStyles/` and `.idea/inspectionProfiles/` files.
 The CI workflow needs no repository secrets and requests only `contents: read`.
 
-`.github/workflows/ci.yml` runs for pull requests and pushes to `main` on
-`ubuntu-24.04` with Java 17. It discovers all declared modules, builds the JVM
-targets and browser Wasm target in separate invocations, and runs checks for
-common, counter, design, settings, and localization. `./kotlin check` runs the
-built-in `tests` check, which includes those modules' JVM tests, so CI does not
-run a separate `./kotlin test` step. The exact CI commands are:
+`.github/workflows/ci.yml` runs for pull requests and pushes to `main` with Java
+17. The Linux job on `ubuntu-24.04` discovers all declared modules, builds the
+JVM targets and browser Wasm target in separate invocations, and runs checks for
+common, counter, design, settings, and localization. A desktop matrix covers
+hosted `ubuntu-24.04`, `windows-2022`, and `macos-14` runners and builds the
+desktop module plus the shared JVM checks. `./kotlin check` (or `kotlin.bat
+check` on Windows) runs the built-in `tests` check, which includes those
+modules' JVM tests, so CI does not run a separate `./kotlin test` step.
+
+The exact Linux CI commands are:
 
 ```sh
 ./kotlin show modules
@@ -169,6 +173,20 @@ run a separate `./kotlin test` step. The exact CI commands are:
 ./kotlin build -m android
 ./kotlin package -m android --variant release --format aab
 ```
+
+The cross-platform desktop matrix uses the platform wrapper and:
+
+```text
+kotlin wrapper: kotlin.bat on Windows; ./kotlin on macOS/Linux
+show modules
+build -m desktop
+check -m common -m counter -m design -m settings -m localization
+```
+
+The matrix is compile/check evidence for the hosted runner environment. It does
+not install or launch a native package, verify native accessibility or lifecycle
+behavior, establish a supported desktop OS set or minimum version, or replace
+physical-device/desktop release evidence.
 
 CI restores Kotlin Toolchain bootstrap and dependency downloads before module
 discovery and saves them after both builds succeed, before checks.

@@ -1,5 +1,6 @@
 package nl.entreco.elchrono
 
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,7 +16,13 @@ class MainActivity : ComponentActivity() {
         ComposeUiFlags.isMediaQueryIntegrationEnabled = true
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { App() }
+        setContent {
+            App(
+                onBackgroundChanged = { color ->
+                    window.setBackgroundDrawable(ColorDrawable(color.toInt()))
+                },
+            )
+        }
     }
 
 }

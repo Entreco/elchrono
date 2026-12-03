@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-007 |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Cross-platform architecture; browser/desktop; Android/iOS; TV input; provider, privacy, licensing/policy, lifecycle/audio, and accessibility/input scopes: @Entreco, designated by the product owner on 2026-11-19; final exact-head acceptance pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#39](https://github.com/Entreco/elchrono/issues/39) |
-| Review PR | Prior baseline: [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 update: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 update: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
+| Review PR | Prior baseline: [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 update: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 update: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); issue #95 startup-background update: [draft PR #99](https://github.com/Entreco/elchrono/pull/99); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -147,13 +147,16 @@ OS support, or a release decision.
   record, not patient data or countdown progress. Android backup and OS
   preference synchronization follow platform policy; persistence and backup
   have not been independently verified on every target. System-owned Android
-  and iOS launch surfaces use static `#151517` rather than a runtime preference;
-  the app applies the validated background when its process can read it.
-  Browser HTML uses the same dark fallback until Kotlin/Wasm loads. A selected
-  light color can therefore follow a dark system surface. Desktop native
-  window and OS behavior, as well as startup transitions on all targets,
-  require observation. Storage errors are exposed in Settings; startup
-  fallback is not evidence that saving succeeded. No support claim follows.
+  and iOS launch surfaces use static `#151517` rather than a runtime preference.
+  The Android mobile/TV window, desktop window, and browser document receive
+  the restored background from the initial shared Compose state; the browser
+  document uses `#151517` before Kotlin/Wasm starts. iOS app-owned Compose
+  content uses the restored state over its static launch background. These
+  host updates occur at the first successful composition, but launch-frame
+  ordering has not been observed on target devices. A selected light color can
+  therefore follow a dark system surface. Storage errors are exposed in
+  Settings; startup fallback is not evidence that saving succeeded. No support
+  claim follows.
 - **Audio and provider boundary:** Music remains optional. Timer operation must
   work without internet or music, and audio/provider failures must be explicit
   without interrupting the timer. Do not select a provider or claim a
@@ -211,3 +214,4 @@ OS support, or a release decision.
 | 0.8 | Record issue #93 Android build and unsigned AAB packaging evidence while retaining blocked device verification, undecided support baseline, and no release claim. |
 | 0.9 | Link the issue #93 support-matrix evidence to draft PR #97; required reviews and human acceptance remain pending. |
 | 1.0 | Record the Android CI job and retain pending hosted-run, mobile runtime, support, and release evidence. |
+| 1.1 | Record issue #95 host-background propagation and quiet launch fallbacks; retain first-frame, target-runtime, storage, and human-review evidence gaps. |

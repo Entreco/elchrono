@@ -5,14 +5,14 @@ Settings appearance review: [PR #76](https://github.com/Entreco/elchrono/pull/76
 | Field | Value |
 |---|---|
 | Document ID | M1-DOC-004 |
-| Revision | 1.17 |
-| Current change review | No PR opened yet; human acceptance and required specialist review pending |
+| Revision | 1.18 |
+| Current change review | Issue #95 startup-background/risk update; draft PR #99; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Software-safety and product-risk review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#4](https://github.com/Entreco/elchrono/issues/4) |
-| Review PR | Prior baselines: [PR #14](https://github.com/Entreco/elchrono/pull/14), [PR #16](https://github.com/Entreco/elchrono/pull/16), [PR #32](https://github.com/Entreco/elchrono/pull/32); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); final exact-head acceptance pending |
+| Review PR | Prior baselines: [PR #14](https://github.com/Entreco/elchrono/pull/14), [PR #16](https://github.com/Entreco/elchrono/pull/16), [PR #32](https://github.com/Entreco/elchrono/pull/32); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #95 startup-background update: [draft PR #99](https://github.com/Entreco/elchrono/pull/99); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [Lifecycle and approval](../governance/document-control.md#lifecycle-and-approval).
@@ -85,13 +85,15 @@ scenarios remain covered through RISK-004 and RISK-005; no post-control risk
 rating or acceptability disposition is claimed until implementation and
 human review evidence are available.
 
-Issue #95 adds startup review scope: a static system launch surface may differ
-from the user's chosen color, and a storage failure or stale value may produce
-an unexpected appearance or duration. Under RISK-001, RISK-002, RISK-004 and
-RISK-005, verify that failures are surfaced, a restarted process does not
-restore or start a countdown, and transitions do not interfere with use.
-Platform first-frame observations and qualified human review remain pending;
-no risk reduction or acceptance is inferred.
+Issue #95 implements a quiet system-launch fallback and propagates the
+restored background to configured host surfaces from the initial shared
+composition. A local JVM regression test verifies the host callback receives
+restored and changed colors without starting the countdown; this does not
+establish platform first-frame behavior or control effectiveness. Under
+RISK-001, RISK-002, RISK-004 and RISK-005, verify storage failures, process
+restart, and transitions on target platforms. Platform observations and
+qualified human review remain pending; no risk reduction or acceptance is
+inferred.
 
 The current timer redesign adds review scope for mistaken Pause/Resume/Restart
 actions, accidental restart and duration resets, Settings-held running intent,
@@ -422,3 +424,4 @@ they are not waived by this initial assessment.
 | 1.15 | Record the independent-field implementation candidate and focused JVM test coverage; retain platform, usability, and risk-review gaps without inferring control effectiveness or acceptance. |
 | 1.16 | Add startup transitions and native settings restoration to risk-review scope; retain platform and human-review gaps. |
 | 1.17 | Add proposed v2 unauthorized-access and remote-command risks and candidate controls; retain all ratings, effectiveness and acceptance as pending. |
+| 1.18 | Record issue #95 startup host-background implementation and bounded JVM regression evidence; retain platform first-frame and qualified human-review gaps without crediting risk reduction. |

@@ -31,10 +31,42 @@ import nl.entreco.elchrono.core.persistence.StorageResult
 import nl.entreco.elchrono.core.persistence.TimerSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class SettingsOverlayTest {
+    @Test
+    fun `host background tracks restored and edited values without starting countdown`() = runUiTest {
+        val restoredBackground = 0xFFF7F7F2u.toLong()
+        val viewModel = AppViewModel(
+            TimerEngine(),
+            TestRepository(settings().copy(backgroundColorArgb = restoredBackground)),
+            settings().copy(backgroundColorArgb = restoredBackground),
+            null,
+        )
+        val appliedBackgrounds = mutableListOf<Long>()
+        setContent {
+            ElChronoTheme {
+                AppContent(viewModel, onBackgroundChanged = appliedBackgrounds::add)
+            }
+        }
+
+        runOnIdle {
+            assertEquals(restoredBackground, appliedBackgrounds.last())
+            assertFalse(viewModel.uiState.value.isTicking)
+        }
+
+        val changedBackground = 0xFF151517u.toLong()
+        runOnIdle {
+            viewModel.updateSettings(viewModel.uiState.value.settings.copy(backgroundColorArgb = changedBackground))
+        }
+        runOnIdle {
+            assertEquals(changedBackground, appliedBackgrounds.last())
+            assertFalse(viewModel.uiState.value.isTicking)
+        }
+    }
+
     @Test
     fun `compact navigation overlays the stationary timer`() = runUiTest {
         val viewModel = testViewModel()
@@ -172,12 +204,14 @@ class SettingsOverlayTest {
     }
 
     private fun testViewModel(): AppViewModel {
-        val settings = TimerSettings(
-            duration = checkNotNull(TimerDuration.fromMinutes(120)),
-            theme = TimerTheme.CLOCK,
-        )
+        val settings = settings()
         return AppViewModel(TimerEngine(), TestRepository(settings), settings, null)
     }
+
+    private fun settings() = TimerSettings(
+        duration = checkNotNull(TimerDuration.fromMinutes(120)),
+        theme = TimerTheme.CLOCK,
+    )
 
     private class TestRepository(private val settings: TimerSettings) : SettingsRepository {
         override fun load() = RestoredSettings(settings, null)

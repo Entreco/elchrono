@@ -6,14 +6,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-003 |
-| Revision | 5.7 |
-| Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
+| Revision | 5.8 |
+| Current change review | Issue #95 startup-background trace update; draft PR #99; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Requirements and software-safety review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25); provider-feasibility trace update in [#36](https://github.com/Entreco/elchrono/issues/36); platform architecture trace update in [#39](https://github.com/Entreco/elchrono/issues/39) |
-| Review PR | Prior baselines: revision 1.4 in [PR #29](https://github.com/Entreco/elchrono/pull/29), revision 1.7 in [PR #30](https://github.com/Entreco/elchrono/pull/30), revision 1.8 in [PR #31](https://github.com/Entreco/elchrono/pull/31), revision 2.2 in [PR #32](https://github.com/Entreco/elchrono/pull/32), revision 2.3 in [PR #41](https://github.com/Entreco/elchrono/pull/41), revision 2.4 in [PR #49](https://github.com/Entreco/elchrono/pull/49), and revision 2.5 in [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 evidence: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
+| Review PR | Prior baselines: revision 1.4 in [PR #29](https://github.com/Entreco/elchrono/pull/29), revision 1.7 in [PR #30](https://github.com/Entreco/elchrono/pull/30), revision 1.8 in [PR #31](https://github.com/Entreco/elchrono/pull/31), revision 2.2 in [PR #32](https://github.com/Entreco/elchrono/pull/32), revision 2.3 in [PR #41](https://github.com/Entreco/elchrono/pull/41), revision 2.4 in [PR #49](https://github.com/Entreco/elchrono/pull/49), and revision 2.5 in [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 evidence: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); issue #95 startup-background update: [draft PR #99](https://github.com/Entreco/elchrono/pull/99); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -23,8 +23,8 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 This matrix is the authoritative cross-reference between the intended-use
 source, product requirements, risks, design/usability evidence, and test
 protocol. Requirement statements live in
-[M2-DOC-001, revision 2.3](../product/requirements.md); acceptance criteria and
-procedures live in [M2-DOC-002, revision 3.6](../testing/test-protocol.md).
+[M2-DOC-001, revision 2.5](../product/requirements.md); acceptance criteria and
+procedures live in [M2-DOC-002, revision 3.7](../testing/test-protocol.md).
 Do not duplicate those statements or criteria here.
 
 The mappings below are initial and proposed. Design links are included when
@@ -34,15 +34,15 @@ actual evidence is recorded.
 | Source record | Revision | Relationship |
 |---|---|---|
 | [M1-DOC-002, intended use](../product/intended-use.md) | 1.2 candidate | Product purpose, roles, use, and limitations |
-| [M2-DOC-001, product requirements](../product/requirements.md) | 2.3 candidate | Adds startup background behavior; platform, accessibility, usability, risk review, and approval remain pending |
-| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.16 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
+| [M2-DOC-001, product requirements](../product/requirements.md) | 2.5 candidate | Adds early host-background synchronization; platform first-frame, accessibility, usability, risk review, and approval remain pending |
+| [M1-DOC-004, risk assessment](risk-assessment.md) | 1.18 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
 | [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.13 candidate | Startup and settings-restoration risks linked; platform and human review remain pending |
-| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.6 candidate | Startup/restoration criteria plus Android build/package evidence; hosted CI, broader platform and human verification remain pending |
+| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.7 candidate | Startup/restoration criteria, host-callback tests, and configured-target builds; first-frame, hosted CI, broader platform, and human verification remain pending |
 | [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.5 candidate | Proposed duration input and Settings design; exact-head review pending |
 | [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.6 candidate | Future refinement review scope; no participant session authorized |
 | [M2-DOC-006, usability findings and evidence status](../usability/usability-findings.md) | 1.2 candidate | Retrospective sessions and extended G06 redesign gap |
 | [M3-DOC-006, build/version/release conventions](../architecture/build-release-versioning.md) | 0.4 candidate | Records Android scaffold configuration, unsigned package evidence, and proposed CI artifact; release identity, support, and approval remain unresolved |
-| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 1.0 candidate | Retains shared Compose controls, records Android build/package evidence and its limits, and makes no support commitment |
+| [M3-DOC-007, platform architecture decision and support matrix](../architecture/platform-architecture-and-support-matrix.md) | 1.1 candidate | Records host-background propagation and quiet system-launch fallbacks; first-frame verification remains pending and no support commitment is made |
 
 ## Traceability
 
@@ -62,7 +62,7 @@ actual evidence is recorded.
 | REQ-013 | [Remaining-time use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-002, RISK-005 | [Detail mapping and actions](../design/accessible-screen-flows-and-theme-prototypes.md#m5-timer-scope-and-detail-mapping); G06 | TP-REQ-013 | Reported JVM Compose tests exercise actions at details 0–12, Tab/Enter, expanded overlay isolation and one compact large-font Restart; full visual matrix, screen readers and human review remain pending. |
 | REQ-014 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Full-duration preview, paused engine reset only for actual duration change and retained interruption | TP-REQ-014 | Reported JVM ViewModel tests cover changed duration, preview, appearance-only preservation and storage failure. Zero idle priority and warning restoration, complete persistence/platform and human verification require review. |
 | REQ-015 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-005 | Stationary Timer, sliding glass panels and native blur; no-clipping, fallback and assistive-tech evidence pending | TP-REQ-015 | Platform rendering, back gestures, focus and human review remain pending |
-| REQ-016 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Quiet startup fallback and validated restored background; system-owned surfaces may differ | TP-REQ-016 | JVM persistence tests and platform compilation do not establish launch-frame behavior. Platform runtime, accessibility, usability, and human risk review remain pending. |
+| REQ-016 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Quiet system-launch fallback; restored background propagated to host window/document at initial composition | TP-REQ-016 | JVM UI regression verifies restored/edited host-color callbacks and no countdown auto-start; persistence tests and platform compilation do not establish launch-frame behavior. Runtime startup, storage-failure UI, accessibility, usability, and qualified human risk review remain pending. |
 
 For REQ-002/003/010/014/015 and RISK-001/RISK-002/RC-002-1, the
 [configuration recreation candidate](../testing/test-protocol.md#configuration-recreation-refactor-candidate)
@@ -288,3 +288,4 @@ test procedures or acceptance criteria in this matrix.
 | 5.5 | Link Android configuration and build/package evidence to platform/release records without claiming requirement verification, platform support, or release readiness. |
 | 5.6 | Link the issue #93 Android execution record and source documents to draft PR #97; verification and release gaps remain explicit. |
 | 5.7 | Trace the proposed Android CI build and artifact to platform records without claiming hosted execution or behavioral verification. |
+| 5.8 | Trace issue #95 host-background propagation and bounded JVM/build evidence while retaining platform launch-frame and human-review gaps. |

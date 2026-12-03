@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -100,8 +101,8 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 @Preview
-fun App() {
-    ElChronoTheme { AppContent() }
+fun App(onBackgroundChanged: (Long) -> Unit = {}) {
+    ElChronoTheme { AppContent(onBackgroundChanged = onBackgroundChanged) }
 }
 
 @Composable
@@ -110,8 +111,9 @@ internal fun AppContent(
     onBackgroundChanged: (Long) -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(state.settings.backgroundColorArgb) {
+    DisposableEffect(state.settings.backgroundColorArgb) {
         onBackgroundChanged(state.settings.backgroundColorArgb)
+        onDispose {}
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val focusManager = LocalFocusManager.current

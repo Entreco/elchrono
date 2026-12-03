@@ -7,7 +7,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.6 |
+| Revision | 3.7 |
 | Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -52,7 +52,7 @@ hours. No accessibility conformance baseline is selected by this protocol.
 | TP-REQ-013 | [REQ-013](../product/requirements.md#requirement-identification) | Enumerate all shapes, states and details 0-12; test action names, roles, input activation, focus, clipping, and overlay/exit-animation isolation at compact and expanded sizes. Inspect zero and finished separately. | At detail 0 no Timer text, boundaries or Clock labels appear; action icons have localized accessible names, running shows Pause, paused shows Resume, and finished/interrupted show Restart. At 1-12 Restart is visibly labeled; stale warning and remaining text appear as applicable. Hidden Timer controls cannot be focused or activated under overlays. Clock has N evenly spaced duration labels and no boundaries; other shapes have N equal segments, including one at detail 1. Fan stays centered and unclipped. Idle zero has no enabled action or completion semantics. Human review remains pending. |
 | TP-REQ-014 | [REQ-014](../product/requirements.md#requirement-identification) | Test full-duration preview, actual valid duration changes, unchanged values, appearance edits, invalid drafts, persistence, reopen and read/save failures across paused, running-intent, finished and interrupted states. | Preview updates immediately; only an actual valid duration change resets the engine paused to full. Preview does not advance it or clear interruption. Invalid drafts retain last valid preview and show an error; invalid/stale storage defaults safely with surfaced error; failures are not reported as saves. Reopen restores settings, not countdown continuity. Overlay need not expose a sharp preview. |
 | TP-REQ-015 | [REQ-015](../product/requirements.md#requirement-identification) | Measure Timer and panel bounds before, during and after both directions, including interruption, reversal and resizing. Inspect Settings and About at compact and expanded widths, and exercise back, predictive-back cancellation, labels, focus, semantics, scrolling, reduced motion and clipping. Check glass and native blur on supported renderers and fallbacks, including Android below API 31 and API 32. | One full-window Timer remains stationary. Both panels enter from and exit to the left; About overlays Settings. Compact panels fill the width and expanded panels do not exceed 440 dp. Controls remain sharp, labeled and reachable; hidden layers do not leak semantics or focus. Record renderer-specific blur, glass and fallbacks rather than inferring them from compilation. |
-| TP-REQ-016 | [REQ-016](../product/requirements.md#requirement-identification) | On every configured target, record cold and warm starts, first run, full process restart, and recreation with default, saved dark and saved light backgrounds. Record first visible system-owned and app-owned frames; corrupt or deny storage and observe feedback. Confirm all settings restore and the previous countdown does not resume or start. | App-owned startup surfaces match the validated background as early as supported; configurable system-owned surfaces use the dark default. A static system-to-selected-color transition is allowed and recorded. First run or invalid/unavailable storage uses the default; storage errors are visible. Restart does not recover or auto-start a countdown. Unavailable targets or missing recordings are blocked, not passed. |
+| TP-REQ-016 | [REQ-016](../product/requirements.md#requirement-identification) | On every configured target, record cold and warm starts, first run, full process restart, and recreation with default, saved dark and saved light backgrounds. Record first visible system-owned and app-owned frames; corrupt or deny storage and observe feedback. Confirm the host window/document receives the restored background at initial composition, all settings restore, and the previous countdown does not resume or start. | App-owned startup surfaces match the validated background as early as supported; configurable system-owned surfaces use the dark default. Browser document fallback is dark before Kotlin/Wasm startup; Android/desktop/browser host background updates follow restored settings, and iOS app-owned content uses the restored settings over its dark system-launch fallback. A static system-to-selected-color transition is allowed and recorded. First run or invalid/unavailable storage uses the default; storage errors are visible. Restart does not recover or auto-start a countdown. Unavailable targets or missing recordings are blocked, not passed. |
 
 ### Proposed v2 verification
 
@@ -79,7 +79,7 @@ repository evidence.
 No v2 test, security assessment, platform support, usability validation or
 control effectiveness is claimed by this table.
 
-### Issue #95 startup candidate evidence
+### Issue #95 startup evidence
 
 On the local macOS host with Kotlin Toolchain 0.13.0 and Xcode 27.2:
 
@@ -105,14 +105,32 @@ On the local macOS host with Kotlin Toolchain 0.13.0 and Xcode 27.2:
   Desktop launched a window on macOS. A headless Chrome 158 screenshot captured
   the dark browser loading surface, but not the rendered timer or a saved
   background; startup-frame behavior remains unverified.
-- `./kotlin check -m persistence -m common` failed because pre-existing common
-  JVM tests refer to missing `AppBackgroundEffect` and `onAppBackgrounded`
-  APIs. The same references and absent definitions are present on the base
-  branch. `./kotlin check -m persistence` completed successfully.
+- A prior candidate run of `./kotlin check -m persistence -m common` reported
+  missing `AppBackgroundEffect` and `onAppBackgrounded` APIs in common JVM
+  tests; that failure is not reproduced by the follow-up check below.
+  `./kotlin check -m persistence` completed successfully in that candidate run.
 - No Android or Android TV device was connected. Cold and warm launch
   recordings, saved-color reload, failed-storage UI behavior, lifecycle
   recreation, non-recovery of a prior countdown, accessibility and human risk
   review remain open on relevant targets. TP-REQ-014/016 are not passed.
+
+The issue #95 startup implementation follow-up on this branch:
+
+- `./kotlin test -p jvm -m common -m persistence` passed 53 tests: 40 common
+  tests and 13 persistence tests. The added Compose regression verifies the
+  host callback receives the restored background and a later edited background
+  without starting the countdown. Persistence tests cover saved settings and
+  surfaced storage failures; these are not app process-restart tests.
+- `./kotlin check -m common -m persistence` passed on this branch. This does
+  not convert prior candidate results or platform builds into runtime evidence.
+- `./kotlin build -m browser -m desktop -m android -m androidtv` and
+  `./kotlin build -m ios -p iosSimulatorArm64` succeeded. These establish
+  compilation only, not first-frame or runtime behavior.
+- `adb devices -l` listed no connected Android device. This branch did not
+  observe cold/warm startup frames, a saved-color process restart, corrupt or
+  unavailable storage UI, lifecycle recreation, or native/browser runtime
+  behavior. TP-REQ-016 remains unpassed; target and human-review evidence is
+  still required.
 
 For TP-REQ-003 and TP-REQ-013, inspect the centered remaining-time glass
 surface at detail 1-12 across all four themes, one-minute and 24-hour values,
@@ -760,3 +778,4 @@ do not verify the device or behavioral acceptance criteria above.
 | 3.4 | Record issue #93 Android build and unsigned AAB evidence, effective scaffold settings, and blocked physical-device/release verification without claiming support or readiness. |
 | 3.5 | Link the issue #93 execution record to draft PR #97; human acceptance and required reviews remain pending. |
 | 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |
+| 3.7 | Record issue #95 host-background propagation tests and configured-target builds; retain startup-frame, device/runtime, and human-review gaps. |

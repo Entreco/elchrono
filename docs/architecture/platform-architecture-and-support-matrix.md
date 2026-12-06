@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-007 |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Cross-platform architecture; browser/desktop; Android/iOS; TV input; provider, privacy, licensing/policy, lifecycle/audio, and accessibility/input scopes: @Entreco, designated by the product owner on 2026-11-19; final exact-head acceptance pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#39](https://github.com/Entreco/elchrono/issues/39) |
-| Review PR | Prior baseline: [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 update: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 update: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
+| Review PR | Prior baseline: [PR #54](https://github.com/Entreco/elchrono/pull/54); issue #47 update: [PR #59](https://github.com/Entreco/elchrono/pull/59); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -103,7 +103,7 @@ release readiness:
 | Target | Status and observed environment | Input, lifecycle, and packaging evidence | Audio/provider constraints | Support baseline and decision |
 |---|---|---|---|---|
 | Browser (Kotlin/Wasm) | Configured; demonstrated in Chrome 157.0.8103.79 on macOS 26.6.2 build 25G83 arm64, with Kotlin Toolchain 0.13.0 and JVM 25.0.4. Browser rendering and pointer activation were observed using port 8081; the default port was occupied. The #47 browser target builds in this PR; no interactive browser run is claimed. | Keyboard, screen reader, touch, deployment packaging, offline startup, other browsers/OSs, and interruption behavior remain unverified. No minimum browser version is established. | No provider integration or runtime test. YouTube requires a visible standard player (minimum 200 × 200 viewport) and does not permit hidden/minimized-window background playback. Spotify Web Playback requires OAuth with the `streaming` scope and Premium eligibility; app-specific background behavior is unverified. | No browser support baseline proposed. Minimum browser/OS versions and offline behavior require testing and review. |
-| Android | Configured; issue #93's 2026-11-26 `./kotlin build -m android` and release-format AAB package task passed on macOS 26.7.3 build 25G342 arm64 with Kotlin Toolchain 0.13.0, Android command-line tools 20.0, ADB 37.0.0-14910828, and emulator 37.1.11.0. The AAB is unsigned and not a release candidate; exact configuration, digest, and device inventory are recorded in the [test protocol](../testing/test-protocol.md#issue-93-android-mobile-release-readiness-evidence). No connected device was available; the only AVD is an Android TV profile with a missing system image. | Touch, accessibility, lifecycle/recovery, actual package installation/update, signing, and runtime behavior are unverified. No minimum Android version is established. | No playback or volume integration. Android audio focus, background media-service requirements, and shared system-volume constraints need platform-specific design and verification. YouTube WebView use would still require a visible player and would not permit background audio-only playback; Spotify App Remote depends on authorization and the Spotify app. Neither is integrated. | Configured only; no Android support baseline proposed. |
+| Android | Configured; issue #93's 2026-11-26 Android build/AAB evidence is supplemented by local JVM tests/checks, Android build, and unsigned AAB packaging on 2026-12-06 (macOS 26.7.3 build 25G342 arm64, Kotlin Toolchain 0.13.0, OpenJDK 25.0.4.1). PR #97's hosted Android job and uploaded artifact checksum passed; its workflow's Linux build/check job failed. Both AABs are unsigned and not release candidates. Exact settings, digests, CI run, and device inventory are in the [test protocol](../testing/test-protocol.md#issue-93-android-mobile-release-readiness-evidence). No connected phone/tablet is available; the only AVD is an Android TV profile with a missing system image. | Touch, accessibility, lifecycle/recovery, actual package installation/update, signing, and runtime behavior are unverified. No minimum Android version is established. | No playback or volume integration. Android audio focus, background media-service requirements, and shared system-volume constraints need platform-specific design and verification. YouTube WebView use would still require a visible player and would not permit background audio-only playback; Spotify App Remote depends on authorization and the Spotify app. Neither is integrated. | Configured only; no Android support baseline proposed. |
 | iOS | Configured; simulator build, launch, and initial shell rendering demonstrated on iPhone 18 Pro / iOS 27.2 build 24B8117 simulator under Xcode 27.2 build 27B52 on macOS 26.6.2 build 25G83 arm64. Kotlin Toolchain 0.13.0 and JVM 25.0.4 were used. | Simulator evidence only. Physical-device signing/install, interaction/accessibility, lifecycle/recovery, interruption, and release packaging are unverified. No minimum iOS version is established. | No playback or volume integration. Audio-session interruptions and the limits of background execution require verification. YouTube's visible-player/no-background-audio constraints still apply in a WebView. The reviewed Spotify App Remote path requires the Spotify app and physical-device verification; it was not tested. | Configured and simulator-demonstrated only; no iOS support baseline proposed. |
 | Desktop (JVM) | Configured; starter shell rendered on macOS 26.6.2 build 25G83 arm64 using Kotlin Toolchain 0.13.0 and JVM 25.0.4 (`25.0.4+-16339643-b508.27`). Executable-JAR packaging completed. | Only macOS was exercised; the JAR was not independently launched. Windows/Linux, installer/signing, keyboard/accessibility, offline startup, and lifecycle behavior are unverified. Desktop OS scope and minimum OS/JVM versions are undecided. | No embedded browser/provider integration or playback test. YouTube embedding would require a suitable visible player; Spotify Web Playback browser evidence does not establish support in the JVM launcher. | macOS demonstration only. Do not claim desktop support until desktop OS scope, minimum versions, packaging, and verification are reviewed. |
 | Android TV | Candidate launcher configured. On 2026-11-25, `./kotlin build -m androidtv` completed with Kotlin Toolchain 0.13.0 and produced a debug APK. The `Television_4K` AVD profile cannot load because its Android TV arm64-v8a system image is missing; `adb devices -l` listed no connected devices. | APK generation is packaging evidence only. No installation, launch, remote/D-pad interaction, focus visibility on the TV renderer, viewing-distance readability, accessibility, lifecycle, or timer behavior was verified. The JVM settings tests exercise duration-field directional-key focus only, not Android TV rendering or remote operation. | TV output routes/formats can change and unsupported output can fail. No El Chrono provider SDK or TV integration was established. Spotify Connect routing is not evidence of an El Chrono TV SDK. | Candidate only; no support commitment until required target verification and review. |
@@ -117,10 +117,12 @@ extraction or hidden/minimized-window background playback through the reviewed
 IFrame Player API. All other unverified provider/platform combinations remain
 unverified, not implicitly supported or rejected.
 
-PR #97 adds an Android CI build and unsigned AAB artifact job; hosted execution
-and artifact inspection must be verified before it is treated as build
-evidence. The job cannot establish Android mobile runtime behavior, minimum
-OS support, or a release decision.
+PR #97's Android CI job and uploaded unsigned AAB were verified in workflow run
+[46482131307](https://github.com/Entreco/elchrono/actions/runs/46482131307);
+the downloaded artifact's checksum passed. The overall workflow failed in its
+Linux build/check job at `:common:compileJvmTest` with unresolved references.
+The Android job cannot establish mobile runtime behavior, minimum OS support,
+signing, or a release decision.
 
 ## Cross-cutting boundaries and open decisions
 
@@ -211,3 +213,4 @@ OS support, or a release decision.
 | 0.8 | Record issue #93 Android build and unsigned AAB packaging evidence while retaining blocked device verification, undecided support baseline, and no release claim. |
 | 0.9 | Link the issue #93 support-matrix evidence to draft PR #97; required reviews and human acceptance remain pending. |
 | 1.0 | Record the Android CI job and retain pending hosted-run, mobile runtime, support, and release evidence. |
+| 1.1 | Verify the hosted Android artifact and current local checks; record the Linux CI failure and preserve the device, signing, support, and release gaps. |

@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-006 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/build, platform release, and configuration-control scopes; appointments and competence confirmation pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#38](https://github.com/Entreco/elchrono/issues/38) |
-| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); issue #93 update: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); required specialist reviews and human acceptance pending |
+| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); required specialist reviews and human acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -116,10 +116,16 @@ platform release approval are distinct gates.
 - Issue #93's Android build and AAB packaging tasks passed on 2026-11-26, but
   the resulting AAB is unsigned and no physical-device installation or launch
   was possible; see the linked test-protocol execution record.
-- PR #97 adds an Android CI job that is intended to upload an unsigned AAB
-  with checksum and source metadata. A successful hosted run and artifact
-  inspection are required before claiming that automation works; it does not
-  supply signing, install verification, or release approval.
+- PR #97's Android job passed in
+  [workflow run 46482131307](https://github.com/Entreco/elchrono/actions/runs/46482131307),
+  and the downloaded unsigned AAB's checksum verified. The overall run failed
+  in its Linux build/check job at `:common:compileJvmTest` with unresolved
+  references. The CI artifact is not signed and does not supply install
+  verification or release approval; see the [test protocol execution record](../testing/test-protocol.md#issue-93-android-mobile-release-readiness-evidence).
+- Current local JVM tests/checks, Android build, and release-format AAB
+  packaging passed on 2026-12-06. The resulting local AAB is unsigned and its
+  digest and exact commands are recorded in the test protocol; no physical
+  device was available.
 - iOS scaffold values are `1.0` and `1`; signing/archive/export, store
   delivery, and release verification are not established here.
 - Desktop executable-JAR packaging was observed in the macOS feasibility work,
@@ -148,7 +154,7 @@ conformity claim, or certification claim.
   and [`apps/mobile/ios/src/Info.plist`](../../apps/mobile/ios/src/Info.plist).
 - `./kotlin show settings -m android -m ios` and `./kotlin package --help`,
   inspected on 2026-11-18; `./kotlin show settings -m android`, the Android
-  build, and AAB packaging rechecked on 2026-11-26. See the issue #93
+  build, and AAB packaging rechecked on 2026-11-26 and 2026-12-06. See the issue #93
   [execution record](../testing/test-protocol.md#issue-93-android-mobile-release-readiness-evidence).
 - [M3-DOC-001 — browser and desktop feasibility findings](platform-feasibility-findings.md)
   and [M3-DOC-002 — TV and watch feasibility findings](tv-watch-feasibility-findings.md).
@@ -164,3 +170,4 @@ conformity claim, or certification claim.
 | 0.2 | Recheck Android package identity, effective default SDK/version settings, permissions declaration, and unsigned AAB status for issue #93 without approving release values or support. |
 | 0.3 | Link the issue #93 Android configuration evidence to draft PR #97; required review and release decisions remain pending. |
 | 0.4 | Describe the proposed Android CI artifact and retain hosted execution, signing, and release-evidence gaps. |
+| 0.5 | Verify the hosted Android artifact and current local package; record the Linux CI failure and retain signing/device/release blockers. |

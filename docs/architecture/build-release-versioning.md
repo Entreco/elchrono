@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | M3-DOC-006 |
 | Revision | 0.6 |
-| Current change review | Issue #102 internal iOS TestFlight workflow candidate; review PR pending |
+| Current change review | Issue #102 internal iOS TestFlight workflow candidate in [draft PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/build, platform release, and configuration-control scopes; appointments and competence confirmation pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#38](https://github.com/Entreco/elchrono/issues/38) |
-| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); required specialist reviews and human acceptance pending |
+| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); issue #102: [draft PR #103](https://github.com/Entreco/elchrono/pull/103); required specialist reviews and human acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).

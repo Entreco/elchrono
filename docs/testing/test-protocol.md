@@ -8,7 +8,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 |---|---|
 | Document ID | M2-DOC-002 |
 | Revision | 3.8 |
-| Current change review | Issue #94 iOS simulator launch-only evidence update; draft PR pending; human acceptance and required specialist review pending |
+| Current change review | Issue #94 iOS simulator launch-only evidence update in [draft PR #101](https://github.com/Entreco/elchrono/pull/101); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |

@@ -7,14 +7,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.6 |
-| Current change review | Issue #93 Android build/package evidence update; draft PR #97; human acceptance and required specialist review pending |
+| Revision | 3.7 |
+| Current change review | Issue #93 Android local and hosted build/package evidence update in [PR #100](https://github.com/Entreco/elchrono/pull/100); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25) |
-| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 evidence: [draft PR #97](https://github.com/Entreco/elchrono/pull/97); final exact-head acceptance pending |
+| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); final exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -714,11 +714,43 @@ remain unverified. `sdkmanager --list_installed` did not return a usable package
 inventory in this environment; the successful build/package and effective
 settings above do not establish device coverage or platform support.
 
-PR #97 adds an Android CI job to run `./kotlin build -m android` and
-`./kotlin package -m android --variant release --format aab`, and to upload the
-unsigned AAB with checksum and source metadata. Hosted execution and artifact
-inspection are pending until a specific workflow run is checked. These commands
-do not verify the device or behavioral acceptance criteria above.
+PR #97 added an Android CI job to build and upload an unsigned AAB with checksum
+and source metadata. In workflow run
+[46482131307](https://github.com/Entreco/elchrono/actions/runs/46482131307)
+(2026-11-30), the Android build/package and upload job passed. The downloaded
+artifact's `SHA256SUMS` check passed; the AAB SHA-256 was
+`82518146f30b2a4dddc9f2614d44220ae39ef7cc97624fe37ada9a93fea0e702`.
+The workflow run as a whole failed: its Linux build/check job stopped at
+`:common:compileJvmTest` with unresolved `AppBackgroundEffect` and
+`onAppBackgrounded` references. The artifact is unsigned and is not a release
+candidate.
+
+### Follow-up local verification on 2026-12-06
+
+| Field | Observed value |
+|---|---|
+| Source revision | `fab087962c19a4decbf764e217f46041c499381f` (`main`, clean before this documentation change) |
+| Host and toolchain | macOS 26.7.3 build 25G342, arm64; Kotlin Toolchain 0.13.0 (`abc7a5f`, 2026-10-01); OpenJDK 25.0.4.1; ADB 37.0.0-14910828 |
+| Effective Android settings | Application ID and namespace `nl.entreco.elchrono`; `minSdk 24`, `compileSdk 37`, `targetSdk 37`, build tools 37.0.0, `versionCode 1`, `versionName unspecified`; signing disabled. These are toolchain defaults, not approved release decisions. |
+| Manifest permissions | Source manifest contains no `<uses-permission>` declaration; merged package manifest was not inspected. |
+
+| Check | Exact command | Result |
+|---|---|---|
+| JVM tests | `./kotlin test -p jvm -m common -m counter -m design -m settings -m localization` | Passed on this macOS host. |
+| Module checks | `./kotlin check -m common -m counter -m design -m settings -m localization` | Passed on this macOS host. |
+| Android build | `./kotlin build -m android` | Passed. |
+| Release-format package | `./kotlin package -m android --variant release --format aab` | Passed; produced an unsigned AAB, not a release candidate. |
+| Package signature | `jarsigner -verify -verbose -certs build/tasks/_android_bundleAndroid/gradle-project-release.aab` | Reported `jar is unsigned.` |
+| Local AAB digest | `shasum -a 256 build/tasks/_android_bundleAndroid/gradle-project-release.aab` | `cc53a5629ab875506b0f707a2d4f1557639e76b6d31d39a8dae00f49f5523057`. The build output is local and is not included in the repository or PR. |
+| Device inventory | `adb devices -l`; `emulator -list-avds`; `avdmanager list avd` | No connected devices. The only configured AVD is Android TV and cannot load because its system image is missing; it is not a phone/tablet test target. |
+
+No approved minimum Android version or product version is established. The
+current local AAB was not installed or launched. Physical-device install and
+update, runtime behavior, touch and accessibility, lifecycle/recovery, offline
+operation, privacy and licence content, protected release signing, and the
+per-platform release decision remain unverified. The current local test/check
+passes do not resolve the failed hosted Linux job or establish platform
+support.
 
 ## Revision history
 
@@ -760,3 +792,4 @@ do not verify the device or behavioral acceptance criteria above.
 | 3.4 | Record issue #93 Android build and unsigned AAB evidence, effective scaffold settings, and blocked physical-device/release verification without claiming support or readiness. |
 | 3.5 | Link the issue #93 execution record to draft PR #97; human acceptance and required reviews remain pending. |
 | 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |
+| 3.7 | Verify the merged Android CI artifact and current local checks; record the hosted Linux failure and retain device, signing, support, and release gaps. |

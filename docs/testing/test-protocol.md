@@ -7,7 +7,7 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.9 |
+| Revision | 3.10 |
 | Current change review | Issue #102 internal iOS TestFlight workflow candidate in [draft PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -130,6 +130,23 @@ App Store Connect upload, TestFlight processing/group distribution, physical
 device installation/update, or public App Store submission was performed.
 Issue #94 remains open for its device and product-verification criteria; this
 candidate does not establish iOS support or release approval.
+
+The product owner subsequently selected `nl.entreco.elchrono` as the shared
+Android/iOS application identifier. The Xcode target and TestFlight workflow
+now require this value. Earlier simulator and unsigned-archive records above
+used `nl.entreco.elchrono.ElChrono`; they remain historical evidence and do not
+verify the updated target identity.
+
+On 2026-12-12, after the identifier change:
+
+- `./kotlin build -m ios -p iosArm64` passed.
+- `xcodebuild archive -project apps/mobile/ios/module.xcodeproj -scheme ios -configuration Release -destination 'generic/platform=iOS' -archivePath build/ios-shared-bundle-id-unsigned.xcarchive CODE_SIGNING_ALLOWED=NO` completed successfully. `PlistBuddy -c 'Print :CFBundleIdentifier' build/ios-shared-bundle-id-unsigned.xcarchive/Products/Applications/ElChrono.app/Info.plist` returned `nl.entreco.elchrono`; the archived version/build remained `1.0` / `1`.
+- `./kotlin show settings -m android` reported `applicationId: nl.entreco.elchrono` and `namespace: nl.entreco.elchrono`.
+
+The archive remains unsigned and is not a release candidate. Matching local
+configuration does not establish that the identifier is registered to the
+authorized Apple team; register and confirm it before creating the App Store
+Connect record or provisioning profile.
 
 ### Issue #95 startup candidate evidence
 
@@ -847,3 +864,4 @@ support.
 | 3.7 | Verify the merged Android CI artifact and current local checks; record the hosted Linux failure and retain device, signing, support, and release gaps. |
 | 3.8 | Record issue #94's iOS simulator launch and initial rendering with its observed status-bar time; retain physical-device, signing, minimum-version, support, and release gaps. |
 | 3.9 | Record issue #102's unsigned iOS archive, locked Fastlane setup, and workflow candidate; retain signing, upload, device, and release gaps. |
+| 3.10 | Record the owner-selected shared Android/iOS application identifier, preserve the previous iOS identifier as historical evidence, and require Apple registration plus target re-verification. |

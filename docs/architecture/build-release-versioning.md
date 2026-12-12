@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-006 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Current change review | Issue #102 internal iOS TestFlight workflow candidate in [draft PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
@@ -37,10 +37,10 @@ for issue #93 on 2026-11-26:
 | Surface | Current source/tool output | Evidence limit |
 |---|---|---|
 | Android | Effective Kotlin Toolchain settings report application ID/namespace `nl.entreco.elchrono`, label `El Chrono`, `minSdk: 24`, `compileSdk: 37`, `targetSdk: 37`, build tools `37.0.0`, `versionCode: 1`, and `versionName: unspecified`; signing is disabled. `apps/mobile/android/src/AndroidManifest.xml` declares no permissions. | SDK and version values are defaults, not approved product/release decisions. The source manifest was inspected; the merged package manifest and actual runtime permissions were not verified. The built release-variant AAB is unsigned and is not a release candidate. |
-| iOS | Xcode project sets `MARKETING_VERSION = 1.0` and `CURRENT_PROJECT_VERSION = 1`; `Info.plist` maps them to `CFBundleShortVersionString` and `CFBundleVersion`. | Scaffold values only; not a release baseline. |
+| iOS | Xcode project sets `PRODUCT_BUNDLE_IDENTIFIER = nl.entreco.elchrono`, `MARKETING_VERSION = 1.0`, and `CURRENT_PROJECT_VERSION = 1`; `Info.plist` maps these to the bundle ID, `CFBundleShortVersionString`, and `CFBundleVersion`. The shared Android/iOS application ID is the product owner's selected identity. | Version/build values are scaffold values, not a release baseline. Register and verify the bundle ID in the authorized Apple account before creating the App Store Connect record or signing profile. |
 | Desktop | Kotlin Toolchain supports JAR and executable-JAR packaging; current desktop proof was tested on macOS only. | No application product-version field or cross-OS package baseline was established. |
 | Browser | Kotlin Toolchain package help lists `jar`, `executable-jar`, `aab`, and `maven-central-bundle`; it exposes no browser deployment package format. | Browser development-server output is not a verified distributable or offline package. |
-| iOS packaging | Version fields exist in Xcode project settings; the Kotlin Toolchain package formats do not list an iOS archive/IPA. Issue #102 adds a protected Xcode archive/export and internal TestFlight workflow candidate; its live signing/upload path is not yet verified. | The local Xcode archive was built with `CODE_SIGNING_ALLOWED=NO`; it is not a signed artifact or release candidate. |
+| iOS packaging | Xcode project sets the product-owner-selected shared app identifier `nl.entreco.elchrono`, matching Android. The updated iOS device archive's `CFBundleIdentifier` was verified on 2026-12-12. The Kotlin Toolchain package formats do not list an iOS archive/IPA. Issue #102 adds a protected Xcode archive/export and internal TestFlight workflow candidate; its live signing/upload path is not yet verified. | The updated local Xcode archive was built with `CODE_SIGNING_ALLOWED=NO`; it is not a signed artifact or release candidate. The selected ID still needs registration/confirmation in the authorized Apple account before creating the App Store Connect record and signing profile. |
 | Shared/toolchain | `./kotlin show settings -m android -m ios` reports Kotlin 2.4.20 and Compose 1.12.1. | Toolchain/library versions are not the application version and are not release approval. |
 
 `maven-central-bundle` is a library-publishing format, not a customer-facing
@@ -105,7 +105,8 @@ settings; verify the effective GitHub protection before placing credentials
 or claiming the workflow is protected. Configure these environment variables:
 
 - `IOS_TEAM_ID`
-- `IOS_BUNDLE_IDENTIFIER`
+- `IOS_BUNDLE_IDENTIFIER` — set to `nl.entreco.elchrono`, matching the Xcode
+  target and Android application ID.
 - `IOS_MARKETING_VERSION` — an owner-approved release version; do not copy the
   scaffold `1.0` without approval.
 - `IOS_TESTFLIGHT_GROUP` — the explicitly approved internal tester group.
@@ -226,3 +227,4 @@ conformity claim, or certification claim.
 | 0.4 | Describe the proposed Android CI artifact and retain hosted execution, signing, and release-evidence gaps. |
 | 0.5 | Verify the hosted Android artifact and current local package; record the Linux CI failure and retain signing/device/release blockers. |
 | 0.6 | Define the #102 protected iOS internal TestFlight workflow and secret boundary; record the unsigned local archive and retain unverified signing, upload, device, and release gates. |
+| 0.7 | Align and locally verify the iOS bundle identifier with the Android application ID at the product owner's direction; retain Apple account registration and TestFlight signing/upload verification as pending. |

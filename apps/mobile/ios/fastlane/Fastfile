@@ -4,6 +4,8 @@ platform :ios do
   desc 'Upload a signed build to the configured internal TestFlight group'
   lane :internal_testflight do
     app_identifier = ENV.fetch('IOS_BUNDLE_IDENTIFIER')
+    UI.user_error!('IOS_BUNDLE_IDENTIFIER must be nl.entreco.elchrono.') unless app_identifier == 'nl.entreco.elchrono'
+
     ipa_path = ENV.fetch('IOS_IPA_PATH')
     groups = ENV.fetch('IOS_TESTFLIGHT_GROUP')
                  .split(',')

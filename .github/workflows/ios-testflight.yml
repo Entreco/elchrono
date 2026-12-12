@@ -82,6 +82,10 @@ jobs:
             printf '\n'
             exit 1
           fi
+          if [[ "$IOS_BUNDLE_IDENTIFIER" != "nl.entreco.elchrono" ]]; then
+            echo "::error::IOS_BUNDLE_IDENTIFIER must match the approved Android/iOS application identity: nl.entreco.elchrono."
+            exit 1
+          fi
           if [[ ! "$IOS_MARKETING_VERSION" =~ ^[0-9]+([.][0-9]+){1,2}$ ]]; then
             echo "::error::IOS_MARKETING_VERSION must be a reviewed numeric version such as 1.2.3."
             exit 1

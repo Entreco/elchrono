@@ -7,8 +7,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.7 |
-| Current change review | Issue #93 Android local and hosted build/package evidence update in [PR #100](https://github.com/Entreco/elchrono/pull/100); human acceptance and required specialist review pending |
+| Revision | 3.8 |
+| Current change review | Issue #94 iOS simulator launch-only evidence update; draft PR pending; human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -78,6 +78,26 @@ repository evidence.
 
 No v2 test, security assessment, platform support, usability validation or
 control effectiveness is claimed by this table.
+
+### Issue #94 iOS simulator launch-only evidence
+
+Source revision for the app run: `9616fe3d883956fe1c393bce7df80e5a223e1844`.
+On macOS 26.7.3 build 25G342 with Xcode 27.2 build 27B52 and Kotlin Toolchain
+0.13.0:
+
+- `./kotlin run -m ios -p iosSimulatorArm64 --device-id 6E4C017A-0A9D-40FE-A81C-9A73B712DE74`
+  completed successfully on the iPhone 18 Pro / iOS 27.2 simulator. The wrapper
+  reported `Build Succeeded` and started
+  `nl.entreco.elchrono.ElChrono`.
+- A simulator screenshot showed the El Chrono timer screen. It also showed the
+  iOS-owned status-bar time-of-day; this observation remains for product review
+  against the no-clock presentation requirement. The screenshot is retained
+  only in the local Copilot session and is not committed.
+
+This is simulator build, launch, and initial rendering evidence only. No
+interaction, accessibility, lifecycle, interruption, offline, physical-device
+installation/update or signing, release packaging, or minimum iOS version was
+verified. This evidence does not establish iOS support or complete issue #94.
 
 ### Issue #95 startup candidate evidence
 
@@ -793,3 +813,4 @@ support.
 | 3.5 | Link the issue #93 execution record to draft PR #97; human acceptance and required reviews remain pending. |
 | 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |
 | 3.7 | Verify the merged Android CI artifact and current local checks; record the hosted Linux failure and retain device, signing, support, and release gaps. |
+| 3.8 | Record issue #94's iOS simulator launch and initial rendering with its observed status-bar time; retain physical-device, signing, minimum-version, support, and release gaps. |

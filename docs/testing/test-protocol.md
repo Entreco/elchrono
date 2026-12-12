@@ -7,14 +7,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.8 |
-| Current change review | Issue #94 iOS simulator launch-only evidence update in [draft PR #101](https://github.com/Entreco/elchrono/pull/101); human acceptance and required specialist review pending |
+| Revision | 3.11 |
+| Current change review | Issue #102 manual iOS TestFlight distribution in [PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25) |
-| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); final exact-head acceptance pending |
+| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); #94 simulator evidence: [PR #101](https://github.com/Entreco/elchrono/pull/101) (merged); #102: [draft PR #103](https://github.com/Entreco/elchrono/pull/103); exact-head acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -22,7 +22,7 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 ## Purpose and limits
 
 This protocol contains planned test procedures and acceptance criteria for
-[M2-DOC-001, revision 2.4, Product requirements](../product/requirements.md).
+[M2-DOC-001, revision 2.5, Product requirements](../product/requirements.md).
 The exact source revisions and requirement-to-source, risk, design, usability,
 and test relationships are identified in the
 [requirements traceability matrix](../safety/requirements-traceability-matrix.md).
@@ -41,7 +41,7 @@ hours. No accessibility conformance baseline is selected by this protocol.
 | TP-REQ-001 | [REQ-001](../product/requirements.md#requirement-identification) | Exercise each field independently via platform text input when `KeyboardKind` is Physical or Virtual; test focus selection, keyboard navigation, replacement, cursor and deletion, empty input, paste, non-digits, overlength edits, carry, clamping and recreation. When it is None, test on-screen keypad selection of Hours/Minutes, digit entry, Clear/Delete, carry/clamping, focus and remote operation. Test all whole-minute durations and capability changes at compact and expanded sizes. | Every positive duration from 00:01 through 24:00 and idle 00:00 is representable. Empty means zero immediately; field input is limited and clamped as specified, 60 minutes carries an hour, and the total never exceeds 24:00. Single-digit editing and blur padding follow REQ-001. The app keypad is absent for Physical/Virtual and present for None; keypad actions edit only the selected field, remain reachable, and do not expose keyboard-based entry when none is available. Rejected or unchanged edits do not change or reset the setting; actual changes save and reset under REQ-002. Fields and keypad are operable without clipping. Earlier sequential-entry tests do not verify these criteria. Focused JVM implementation tests pass; capability reporting, platform input, accessibility, remote results and usability remain pending until observed. |
 | TP-REQ-002 | [REQ-002](../product/requirements.md#requirement-identification) | Use injected time to test running, manually paused, finished, initial positive, zero and interrupted states; open Settings, visit About and close via icon and Back. Exercise actual valid duration changes, unchanged values, appearance-only edits and invalid drafts; advance time while Settings is open. Inject lifecycle stop while Settings retains running intent. | Running pauses without losing time; About return does not resume; closing resumes only retained running intent with remaining time or new full duration after a valid duration change. Changed valid duration immediately resets the engine paused; appearance-only, invalid and unchanged edits do not. Manually paused stays paused; finished stays zero unless duration changes, which prepares paused full duration requiring Resume. Initial positive configuration does not auto-start and offers Resume; zero is idle with no enabled action. Stop during Settings revokes resume and shows interruption. Settings alone never clears interruption. |
 | TP-REQ-003 | [REQ-003](../product/requirements.md#requirement-identification) | For all four shapes and details 0-12 inspect running, paused, finished, idle and interrupted states, progress, accessible names, stale warning, compact/expanded layouts, keyboard, touch and screen-reader output. Trigger lifecycle interruption including while Settings holds running intent. | States and progress are distinguishable without color alone; no clock face or time of day is shown. Detail 0 has no visible Timer text but has accessible icon actions and distinct idle/interrupted cues. Higher details show interruption warning and remaining time. No automatic interruption recovery; explicit Restart clears warning and starts full duration. All shape geometry, Clock labels and Fan bounds remain correct and unclipped. Human review of comprehension and platform delivery remains required. |
-| TP-REQ-004 | [REQ-004](../product/requirements.md#requirement-identification) | Inspect Main, Settings, and About against their required v1 content. At compact and expanded widths confirm Settings overlays Timer; resize across the breakpoint while About is open. Verify the official logo's scaling and accessible name, actual version/build metadata, approved support/privacy/licence information and link destinations, intended-use/limitations copy, navigation back to Settings and Timer, keyboard operation, and screen-reader labels. | Main includes the selected timer visualization. Settings overlays Timer on compact and expanded windows; duration and theme controls are present, with no v1 music or volume controls. About contains all REQ-004 content from authoritative sources; the logo preserves its aspect ratio and is accessible, links work, navigation is correct, and content is readable and not clipped or obscured. A missing source or required item is explicitly recorded as a gap and makes this test blocked, not passed. |
+| TP-REQ-004 | [REQ-004](../product/requirements.md#requirement-identification) | Inspect Main, Settings, and About against their required v1 content. At compact and expanded widths outside horizontal iOS tabletop confirm Settings overlays Timer; resize across the breakpoint while About is open. Verify tabletop separately under TP-REQ-015. Verify the official logo's scaling and accessible name, actual version/build metadata, approved support/privacy/licence information and link destinations, intended-use/limitations copy, navigation back to Settings and Timer, keyboard operation, and screen-reader labels. | Main includes the selected timer visualization. Outside horizontal iOS tabletop Settings overlays Timer on compact and expanded windows; duration and theme controls are present, with no v1 music or volume controls. About contains all REQ-004 content from authoritative sources; the logo preserves its aspect ratio and is accessible, links work, navigation is correct, and content is readable and not clipped or obscured. A missing source or required item is explicitly recorded as a gap and makes this test blocked, not passed. |
 | TP-REQ-005 | [REQ-005](../product/requirements.md#requirement-identification) | Open Settings without a gate as a patient and change/save duration or theme. | Settings is not protected by a caregiver gate in v1 and permits the access specified by the product decision. The test verifies this behavior; it does not establish that the resulting risk is acceptable or controlled. |
 | TP-REQ-006 | [REQ-006](../product/requirements.md#requirement-identification) | Select Clock, Battery, Fan, and Ring in Settings and inspect each timer presentation. | Exactly the four owner-approved v1 themes are available, each can be selected and becomes the selected timer theme, and each preserves the shared remaining-time mapping. Do not assert user preference without usability evidence. |
 | TP-REQ-008 | [REQ-008](../product/requirements.md#requirement-identification) | For v1, run the timer with network unavailable. Defer audio-failure and playback checks until a v2 music integration is approved and implemented. | Timer operation and remaining-time presentation do not depend on network connectivity. No v1 music integration or playback-failure behavior is claimed. The v2 audio criteria require review before that scope begins. |
@@ -51,7 +51,7 @@ hours. No accessibility conformance baseline is selected by this protocol.
 | TP-REQ-012 | [REQ-012](../product/requirements.md#requirement-identification) | Enumerate detail levels 0-12 in both directions and select colors/fonts across shape changes and temporary hidden controls. Inspect Settings text, input font, accents and Detail track at zero and nonzero; exercise pointer, keyboard and assistive-technology value changes. For each foreground preset inspect focused fields. Inspect matching and low-contrast foreground/background combinations. For each text-color preset inspect the Settings, close and About-back icons and selected swatches, including a swatch matching the text color. | Every detail level and color/font choice is reachable, shape changes do not erase selections, and no contrast restriction or warning is introduced. Applicable Settings colors and font update immediately. App-bar icons and selected swatch checks use the selected text color; the check's backing has at least 4.5:1 contrast against the check for each opaque text-color preset, and the swatch remains recognizable and accessible. At zero the Detail track has no ticks or end dot but retains the thumb, label, value and discrete range; above zero its marks return. Independent keyboard focus remains available. Record visibility limitations for low-contrast combinations and obtain human accessibility and risk review; do not treat unrestricted colors as proof of contrast. |
 | TP-REQ-013 | [REQ-013](../product/requirements.md#requirement-identification) | Enumerate all shapes, states and details 0-12; test action names, roles, input activation, focus, clipping, and overlay/exit-animation isolation at compact and expanded sizes. Inspect zero and finished separately. | At detail 0 no Timer text, boundaries or Clock labels appear; action icons have localized accessible names, running shows Pause, paused shows Resume, and finished/interrupted show Restart. At 1-12 Restart is visibly labeled; stale warning and remaining text appear as applicable. Hidden Timer controls cannot be focused or activated under overlays. Clock has N evenly spaced duration labels and no boundaries; other shapes have N equal segments, including one at detail 1. Fan stays centered and unclipped. Idle zero has no enabled action or completion semantics. Human review remains pending. |
 | TP-REQ-014 | [REQ-014](../product/requirements.md#requirement-identification) | Test full-duration preview, actual valid duration changes, unchanged values, appearance edits, invalid drafts, persistence, reopen and read/save failures across paused, running-intent, finished and interrupted states. | Preview updates immediately; only an actual valid duration change resets the engine paused to full. Preview does not advance it or clear interruption. Invalid drafts retain last valid preview and show an error; invalid/stale storage defaults safely with surfaced error; failures are not reported as saves. Reopen restores settings, not countdown continuity. Overlay need not expose a sharp preview. |
-| TP-REQ-015 | [REQ-015](../product/requirements.md#requirement-identification) | Measure Timer and panel bounds before, during and after both directions, including interruption, reversal and resizing. Inspect Settings and About at compact and expanded widths, and exercise back, predictive-back cancellation, labels, focus, semantics, scrolling, reduced motion and clipping. Check glass and native blur on supported renderers and fallbacks, including Android below API 31 and API 32. | One full-window Timer remains stationary. Both panels enter from and exit to the left; About overlays Settings. Compact panels fill the width and expanded panels do not exceed 440 dp. Controls remain sharp, labeled and reachable; hidden layers do not leak semantics or focus. Record renderer-specific blur, glass and fallbacks rather than inferring them from compilation. |
+| TP-REQ-015 | [REQ-015](../product/requirements.md#requirement-identification) | Measure Timer and panel bounds before, during and after both directions, including interruption, reversal and resizing. On iPhone Duo exercise horizontal and vertical folds, open and closed displays, Settings and About, timer states, keyboard, large text, VoiceOver and posture transitions. Inspect Settings and About at compact and expanded widths, and exercise back, predictive-back cancellation, labels, focus, semantics, scrolling, reduced motion and clipping. Check glass and native blur on supported renderers and fallbacks, including Android below API 31 and API 32. | In horizontal tabletop, Timer is entirely above the system division; explicitly opened Settings and About are below it, with no overlap, clipping or lost state. Posture alone does not open Settings or change timer state. Otherwise one full-window Timer remains stationary; panels enter and exit left, compact panels fill the width and expanded panels do not exceed 440 dp. Controls remain sharp, labeled and reachable; hidden layers do not leak semantics or focus. Record renderer-specific blur, glass and fallbacks rather than inferring them from compilation. |
 | TP-REQ-016 | [REQ-016](../product/requirements.md#requirement-identification) | On every configured target, record cold and warm starts, first run, full process restart, and recreation with default, saved dark and saved light backgrounds. Record first visible system-owned and app-owned frames; corrupt or deny storage and observe feedback. Confirm all settings restore and the previous countdown does not resume or start. | App-owned startup surfaces match the validated background as early as supported; configurable system-owned surfaces use the dark default. A static system-to-selected-color transition is allowed and recorded. First run or invalid/unavailable storage uses the default; storage errors are visible. Restart does not recover or auto-start a countdown. Unavailable targets or missing recordings are blocked, not passed. |
 
 ### Proposed v2 verification
@@ -98,6 +98,72 @@ This is simulator build, launch, and initial rendering evidence only. No
 interaction, accessibility, lifecycle, interruption, offline, physical-device
 installation/update or signing, release packaging, or minimum iOS version was
 verified. This evidence does not establish iOS support or complete issue #94.
+
+### Issue #102 iOS internal TestFlight evidence
+
+On macOS 26.7.3 build 25G342 arm64, Xcode 27.2 build 27B52, Kotlin Toolchain
+0.13.0, OpenJDK 25.0.4.1, and Ruby 3.3.4:
+
+- `./kotlin build -m ios -p iosArm64` passed. The toolchain warned that no
+  `DEVELOPMENT_TEAM` is configured and disabled signing; this was a compile
+  check only.
+- `xcodebuild archive -project apps/mobile/ios/module.xcodeproj -scheme ios -configuration Release -destination 'generic/platform=iOS' -archivePath build/ios-internal-testflight-unsigned.xcarchive CODE_SIGNING_ALLOWED=NO`
+  completed successfully and produced an app archive with bundle identifier
+  `nl.entreco.elchrono.ElChrono`, version `1.0`, and build `1`. Signing was
+  explicitly disabled; this is not an IPA or release candidate.
+- `cd apps/mobile/ios && bundle lock` and
+  `bundle install --jobs 4 --retry 3` passed, resolving Fastlane 2.243.0 and
+  its locked dependencies. `ruby -c fastlane/Fastfile`,
+  `bundle check`, and `bundle exec fastlane lanes` passed; the lane was
+  discovered without invoking an upload. This unused automation has since
+  been removed.
+- The former workflow parsed as YAML; its live signing and upload were not
+  exercised.
+
+No signing credential was available or used in the above checks. No signed
+export, workflow run, App Store Connect upload, TestFlight processing/group
+distribution, physical device installation/update, or public App Store
+submission was performed as part of those checks.
+Issue #94 remains open for its device and product-verification criteria; this
+candidate does not establish iOS support or release approval.
+
+The product owner subsequently selected `nl.entreco.elchrono` as the shared
+Android/iOS application identifier. The Xcode target uses this value.
+Earlier simulator and unsigned-archive records above
+used `nl.entreco.elchrono.ElChrono`; they remain historical evidence and do not
+verify the updated target identity.
+
+On 2026-12-12, after the identifier change:
+
+- `./kotlin build -m ios -p iosArm64` passed.
+- `xcodebuild archive -project apps/mobile/ios/module.xcodeproj -scheme ios -configuration Release -destination 'generic/platform=iOS' -archivePath build/ios-shared-bundle-id-unsigned.xcarchive CODE_SIGNING_ALLOWED=NO` completed successfully. `PlistBuddy -c 'Print :CFBundleIdentifier' build/ios-shared-bundle-id-unsigned.xcarchive/Products/Applications/ElChrono.app/Info.plist` returned `nl.entreco.elchrono`; the archived version/build remained `1.0` / `1`.
+- `./kotlin show settings -m android` reported `applicationId: nl.entreco.elchrono` and `namespace: nl.entreco.elchrono`.
+
+The archive remains unsigned and is not a release candidate. On 2026-12-12,
+the owner subsequently reported submitting a first build manually through
+Xcode. The exact source and build identity, signing, upload and processing
+details have not been independently reviewed; TestFlight group distribution,
+device installation and product verification remain unverified. See the
+[manual distribution process](../architecture/build-release-versioning.md#ios-internal-testflight-distribution).
+
+### iPhone Duo tabletop candidate
+
+On iOS 27.1 or later the iOS host observes active UIKit division regions and
+passes horizontal bounds to the shared layout; absent, vertical, invalid or
+stale bounds retain the existing overlay. On 2026-12-12, the iOS simulator
+build and launches on an iPhone Duo (iOS 27.2) and iPhone 18 Pro simulator
+succeeded. A Duo screenshot in its existing folded simulator state showed
+the Timer above the division with Settings closed; the initial screenshot
+exposed overlap with the app bar and a subsequent inset correction removed
+that observed overlap. The app bar still exposes the system status-bar time;
+this is an existing issue #94 limitation, not a pass for the no-clock rule.
+
+`./kotlin test -p jvm -m common` passed 42 tests, including injected
+tabletop placement, Settings/About navigation, running intent and stale
+geometry fallback. These are JVM simulations of the shared layout, not a
+test of UIKit updates or device accessibility. Real Duo posture transitions,
+Settings and About rendering, keyboard, large text, VoiceOver and physical
+device operation have not been independently verified.
 
 ### Issue #95 startup candidate evidence
 
@@ -814,3 +880,6 @@ support.
 | 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |
 | 3.7 | Verify the merged Android CI artifact and current local checks; record the hosted Linux failure and retain device, signing, support, and release gaps. |
 | 3.8 | Record issue #94's iOS simulator launch and initial rendering with its observed status-bar time; retain physical-device, signing, minimum-version, support, and release gaps. |
+| 3.9 | Record issue #102's unsigned iOS archive, locked Fastlane setup, and workflow candidate; retain signing, upload, device, and release gaps. |
+| 3.10 | Record the owner-selected shared Android/iOS application identifier, preserve the previous iOS identifier as historical evidence, and require Apple registration plus target re-verification. |
+| 3.11 | Record the owner-reported manual submission and the iOS tabletop candidate while retaining device, accessibility and release evidence gaps. |

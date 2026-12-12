@@ -7,14 +7,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-005 |
-| Revision | 1.1 |
-| Current change review | [PR #78](https://github.com/Entreco/elchrono/pull/78); human acceptance and required specialist review pending |
+| Revision | 1.3 |
+| Current change review | Issue #102 manual TestFlight distribution in [PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/dependency, licensing, and security reviewers as applicable; appointments and competence confirmation pending |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#38](https://github.com/Entreco/elchrono/issues/38) |
-| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); required specialist reviews and human acceptance pending |
+| Review PR | [PR #52](https://github.com/Entreco/elchrono/pull/52); issue #102: [draft PR #103](https://github.com/Entreco/elchrono/pull/103); required specialist reviews and human acceptance pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -146,6 +146,12 @@ ARM64 desktop artifact for this assessment. This does not inventory or verify
 the artifacts selected on Windows, Linux, Intel macOS, or any unconfigured
 platform.
 
+## iOS release automation dependency
+
+The unused Fastlane automation and its Ruby dependency declarations were
+removed in favor of manual Xcode distribution. The previous candidate used
+Fastlane 2.243.0 for build/release automation only, not in the shipped app.
+
 ## Revision history
 
 | Revision | Change |
@@ -202,6 +208,9 @@ and reassess before relying on this inventory.
   and artifact POMs linked above.
 - [Logback releases](https://github.com/qos-ch/logback/releases) and its
   published parent POM linked above.
+- [Fastlane 2.243.0](https://github.com/fastlane/fastlane/releases/tag/2.243.0),
+  its [MIT licence](https://github.com/fastlane/fastlane/blob/2.243.0/LICENSE),
+  and [TestFlight upload action](https://docs.fastlane.tools/actions/upload_to_testflight/).
 - [M1-DOC-006 — applicability matrix](../governance/applicability-matrix.md)
   and [M1-DOC-001 — document controls](../governance/document-control.md).
 
@@ -220,3 +229,5 @@ and reassess before relying on this inventory.
 | 0.9 | Extend the existing Cloudy assessment to the remaining-time glass backdrop and preserve renderer and dependency review gaps. |
 | 1.0 | Record the bundled Nunito font, provenance and licence notice; retain platform and distribution review gaps. |
 | 1.1 | Clarify retained ViewModel/engine ownership and configuration-stop exclusion using existing APIs; preserve device-verification and dependency-review gaps. |
+| 1.2 | Inventory the pinned Fastlane CI dependency for #102 internal TestFlight distribution; retain transitive licence/security and credentialed-upload review gaps. |
+| 1.3 | Remove the unused Fastlane automation dependency from the current inventory in favor of manual Xcode distribution. |

@@ -7,8 +7,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-004 |
-| Revision | 3.7 |
-| Current change review | No PR opened yet; human acceptance and required specialist review pending |
+| Revision | 3.8 |
+| Current change review | iPhone Duo tabletop candidate in [PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Product design, accessibility, and usability: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -229,6 +229,13 @@ a sharp or unobstructed preview. The proposed fields use platform text input
 without an app keypad. Layout, input, focus, accessibility, remote operation
 and no-clipping behavior remain unverified; TV support is not established.
 
+On iOS with a system-reported active horizontal display division, the
+candidate places the selected Timer above the division and Settings, only
+after explicit opening, below it. About replaces Settings in the lower region.
+Posture changes do not open Settings or alter timer intent. Other postures
+retain the existing overlay. Dynamic type, keyboard, VoiceOver, scrolling,
+device posture transitions and no-clipping behavior require targeted review.
+
 The Navigation 3 host receives system Back. The Settings layer starts its exit
 when Back completes rather than tracking predictive-back gesture progress;
 gesture cancellation and device behavior remain unverified.
@@ -441,3 +448,4 @@ PR.
 | 3.5 | Describe the proposed independent duration fields and platform text input; retain implementation and verification gaps. |
 | 3.6 | Clarify D-09's keyboard-kind-dependent duration input: use platform text input for Physical/Virtual and the on-screen keypad for None; retain tvOS integration, accessibility, and verification gaps. |
 | 3.7 | Add proposed v2 role-separated interaction and secure recovery review scope without changing the v1 prototype or claiming usability evidence. |
+| 3.8 | Describe the owner-requested iOS tabletop arrangement and retain device and accessibility review gaps. |

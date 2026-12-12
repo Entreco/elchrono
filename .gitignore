@@ -40,3 +40,5 @@ xcuserdata/
 !**/module.xcodeproj/xcshareddata/
 !**/module.xcodeproj/project.xcworkspace/
 **/xcshareddata/WorkspaceSettings.xcsettings
+/apps/mobile/ios/module.xcodeproj/xcshareddata/xcschemes/app.xcscheme
+/apps/mobile/ios/vendor/

@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -97,17 +99,19 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.math.abs
 
 @Composable
 @Preview
-fun App() {
-    ElChronoTheme { AppContent() }
+fun App(tabletopRegion: TabletopRegion? = null) {
+    ElChronoTheme { AppContent(tabletopRegion = tabletopRegion) }
 }
 
 @Composable
 internal fun AppContent(
     viewModel: AppViewModel = koinViewModel(),
     onBackgroundChanged: (Long) -> Unit = {},
+    tabletopRegion: TabletopRegion? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(state.settings.backgroundColorArgb) {
@@ -195,6 +199,20 @@ internal fun AppContent(
         ) { contentPadding ->
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val panelWidth = if (maxWidth < 600.dp) maxWidth else 440.dp
+                val fold = tabletopRegion?.takeIf {
+                    abs(maxWidth.value - it.width.toFloat()) < 1f &&
+                        abs(maxHeight.value - it.height.toFloat()) < 1f
+                }
+                val timerHeight = fold?.top?.toFloat()?.dp ?: maxHeight
+                val panelTop = fold?.bottom?.toFloat()?.dp ?: 0.dp
+                val panelHeight = maxHeight - panelTop
+                val effectivePanelWidth = if (fold != null) maxWidth else panelWidth
+                val layoutDirection = LocalLayoutDirection.current
+                val lowerPanePadding = PaddingValues.Absolute(
+                    left = contentPadding.calculateLeftPadding(layoutDirection),
+                    right = contentPadding.calculateRightPadding(layoutDirection),
+                    bottom = contentPadding.calculateBottomPadding(),
+                )
                 val timerSemantics =
                     if (overlayVisible) Modifier.clearAndSetSemantics {} else Modifier
                 Box(
@@ -203,7 +221,7 @@ internal fun AppContent(
                 ) {
                     TimerContent(
                         state,
-                        contentPadding.calculateTopPadding(),
+                        if (fold != null) 0.dp else contentPadding.calculateTopPadding(),
                         onTimerAction = viewModel::onTimerAction,
                         controlsEnabled = !overlayVisible,
                         actionModifier =
@@ -212,18 +230,26 @@ internal fun AppContent(
                                         (focusManager.moveFocus(FocusDirection.Up) ||
                                                 focusManager.moveFocus(FocusDirection.Previous))
                             },
-                        bottomInset = contentPadding.calculateBottomPadding(),
+                        bottomInset = if (fold != null) 0.dp else contentPadding.calculateBottomPadding(),
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
+                            .height(timerHeight)
                             .testTag("timer-layer")
-                            .then(timerSemantics),
+                            .then(timerSemantics)
+                            .then(if (fold != null) Modifier.padding(PaddingValues.Absolute(
+                                left = contentPadding.calculateLeftPadding(layoutDirection),
+                                top = contentPadding.calculateTopPadding(),
+                                right = contentPadding.calculateRightPadding(layoutDirection),
+                            )) else Modifier),
                     )
                     AnimatedVisibility(
                         visibleState = settingsVisibility,
                         modifier = Modifier
                             .align(Alignment.TopStart)
-                            .widthIn(max = panelWidth)
-                            .fillMaxSize(),
+                            .offset(y = panelTop)
+                            .widthIn(max = effectivePanelWidth)
+                            .fillMaxWidth()
+                            .height(panelHeight),
                         enter = ElChronoMotion.enterFromLeft,
                         exit = ElChronoMotion.exitToLeft,
                     ) {
@@ -247,7 +273,9 @@ internal fun AppContent(
                                 onChange = viewModel::updateSettings,
                                 persistenceFailure = state.persistenceFailure,
                                 onShowAbout = viewModel::showAbout,
-                                modifier = Modifier.padding(contentPadding),
+                                modifier = if (fold != null) {
+                                    Modifier.padding(lowerPanePadding)
+                                } else Modifier.padding(contentPadding),
                             )
                         }
                     }
@@ -257,8 +285,10 @@ internal fun AppContent(
                     onBack = viewModel::onBackPressed,
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .widthIn(max = panelWidth)
-                        .fillMaxWidth(),
+                        .offset(y = panelTop)
+                        .widthIn(max = effectivePanelWidth)
+                        .fillMaxWidth()
+                        .height(panelHeight),
                     transitionSpec = { ElChronoMotion.enterFromLeft togetherWith ExitTransition.None },
                     popTransitionSpec = { EnterTransition.None togetherWith ElChronoMotion.exitToLeft },
                     predictivePopTransitionSpec = { EnterTransition.None togetherWith ElChronoMotion.exitToLeft },
@@ -280,7 +310,10 @@ internal fun AppContent(
                                 backdropRadius = 24,
                                 tintAlpha = 0.84f,
                             ) {
-                                AboutContent(contentPadding)
+                                AboutContent(
+                                    if (fold != null) lowerPanePadding
+                                    else contentPadding,
+                                )
                             }
                         }
                     },

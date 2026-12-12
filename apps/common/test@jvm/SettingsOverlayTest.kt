@@ -36,6 +36,57 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalTestApi::class)
 class SettingsOverlayTest {
     @Test
+    fun `tabletop places timer and settings on opposite sides without changing navigation`() = runUiTest {
+        val viewModel = testViewModel()
+        var fold by mutableStateOf<TabletopRegion?>(null)
+        setContent {
+            ElChronoTheme {
+                Box(Modifier.size(600.dp, 700.dp)) {
+                    AppContent(viewModel, tabletopRegion = fold)
+                }
+            }
+        }
+        onNodeWithTag("timer-action").performClick()
+        val running = viewModel.uiState.value.timer.snapshot.status
+        runOnIdle { fold = TabletopRegion(250.0, 270.0, 600.0, 700.0) }
+        assertEquals(running, viewModel.uiState.value.timer.snapshot.status)
+        assertEquals(AppScreen.TIMER, viewModel.uiState.value.screen)
+        onNodeWithText("Hours").assertDoesNotExist()
+        onNodeWithContentDescription("Open Settings").performClick()
+        val timer = onNodeWithTag("timer-layer", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val settings = onNodeWithTag("settings-layer", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue(timer.bottom < settings.top, "Timer $timer overlaps Settings $settings")
+        onNodeWithText("Hours").performScrollTo().assertIsDisplayed()
+        onNodeWithText("About").performScrollTo().performClick()
+        assertEquals(AppScreen.ABOUT, viewModel.uiState.value.screen)
+        val about = onNodeWithTag("about-layer", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue(about.top >= settings.top)
+        runOnIdle { fold = null }
+        assertEquals(AppScreen.ABOUT, viewModel.uiState.value.screen)
+        onNodeWithContentDescription("Back").performClick()
+        onNodeWithContentDescription("Hide Settings").performClick()
+        assertEquals(running, viewModel.uiState.value.timer.snapshot.status)
+    }
+
+    @Test
+    fun `stale fold geometry leaves the existing overlay layout unchanged`() = runUiTest {
+        val viewModel = testViewModel()
+        setContent {
+            ElChronoTheme {
+                Box(Modifier.size(600.dp, 800.dp)) {
+                    AppContent(viewModel, tabletopRegion = TabletopRegion(270.0, 290.0, 500.0, 800.0))
+                }
+            }
+        }
+        val timer = onNodeWithTag("timer-layer").fetchSemanticsNode().boundsInRoot
+        onNodeWithContentDescription("Open Settings").performClick()
+        val settings = onNodeWithTag("settings-layer", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertEquals(timer.top, settings.top)
+        assertEquals(timer.bottom, settings.bottom)
+        assertTrue(settings.width < timer.width)
+    }
+
+    @Test
     fun `compact navigation overlays the stationary timer`() = runUiTest {
         val viewModel = testViewModel()
         setContent {

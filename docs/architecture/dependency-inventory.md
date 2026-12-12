@@ -7,8 +7,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-005 |
-| Revision | 1.2 |
-| Current change review | Issue #102 internal TestFlight workflow candidate in [draft PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
+| Revision | 1.3 |
+| Current change review | Issue #102 manual TestFlight distribution in [PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/dependency, licensing, and security reviewers as applicable; appointments and competence confirmation pending |
@@ -148,12 +148,9 @@ platform.
 
 ## iOS release automation dependency
 
-The workflow-only Ruby dependency is separately inventoried because it is not
-declared by an app module and is not included in the shipped app runtime.
-
-| Component | Scope and resolved version | Published licence and provenance | Preliminary assessment and open action |
-|---|---|---|---|
-| Fastlane (`fastlane` Ruby gem) | `apps/mobile/ios/Gemfile`; pinned to 2.243.0 with the resolved dependency set in `apps/mobile/ios/Gemfile.lock`; used only by the manually dispatched iOS internal TestFlight workflow | MIT; [upstream repository](https://github.com/fastlane/fastlane), [2.243.0 release](https://github.com/fastlane/fastlane/releases/tag/2.243.0), [TestFlight action documentation](https://docs.fastlane.tools/actions/upload_to_testflight/). Uses App Store Connect API key authentication and Apple's Transporter for binary transfer. | Build/release automation only; not shipped in El Chrono. The lane targets the configured internal TestFlight group and disables external distribution. Pin and lock updates; review transitive gem licences/advisories and workflow use before distribution. The local lock resolves 104 gems, but a full transitive licence/security assessment and live credentialed upload remain pending. |
+The unused Fastlane automation and its Ruby dependency declarations were
+removed in favor of manual Xcode distribution. The previous candidate used
+Fastlane 2.243.0 for build/release automation only, not in the shipped app.
 
 ## Revision history
 
@@ -233,3 +230,4 @@ and reassess before relying on this inventory.
 | 1.0 | Record the bundled Nunito font, provenance and licence notice; retain platform and distribution review gaps. |
 | 1.1 | Clarify retained ViewModel/engine ownership and configuration-stop exclusion using existing APIs; preserve device-verification and dependency-review gaps. |
 | 1.2 | Inventory the pinned Fastlane CI dependency for #102 internal TestFlight distribution; retain transitive licence/security and credentialed-upload review gaps. |
+| 1.3 | Remove the unused Fastlane automation dependency from the current inventory in favor of manual Xcode distribution. |

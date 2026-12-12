@@ -6,8 +6,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-003 |
-| Revision | 5.8 |
-| Current change review | Issue #93 Android local and hosted build/package evidence update in [PR #100](https://github.com/Entreco/elchrono/pull/100); human acceptance and required specialist review pending |
+| Revision | 5.9 |
+| Current change review | iPhone Duo tabletop candidate in [PR #103](https://github.com/Entreco/elchrono/pull/103); human acceptance and required specialist review pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Requirements and software-safety review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
@@ -23,8 +23,8 @@ table. See [document controls](../governance/document-control.md#lifecycle-and-a
 This matrix is the authoritative cross-reference between the intended-use
 source, product requirements, risks, design/usability evidence, and test
 protocol. Requirement statements live in
-[M2-DOC-001, revision 2.4](../product/requirements.md); acceptance criteria and
-procedures live in [M2-DOC-002, revision 3.7](../testing/test-protocol.md).
+[M2-DOC-001, revision 2.5](../product/requirements.md); acceptance criteria and
+procedures live in [M2-DOC-002, revision 3.11](../testing/test-protocol.md).
 Do not duplicate those statements or criteria here.
 
 The mappings below are initial and proposed. Design links are included when
@@ -34,11 +34,11 @@ actual evidence is recorded.
 | Source record | Revision | Relationship |
 |---|---|---|
 | [M1-DOC-002, intended use](../product/intended-use.md) | 1.2 candidate | Product purpose, roles, use, and limitations |
-| [M2-DOC-001, product requirements](../product/requirements.md) | 2.4 candidate | Adds startup background behavior; platform, accessibility, usability, risk review, and approval remain pending |
+| [M2-DOC-001, product requirements](../product/requirements.md) | 2.5 candidate | Adds horizontal iOS tabletop behavior; platform, accessibility, usability, risk review, and approval remain pending |
 | [M1-DOC-004, risk assessment](risk-assessment.md) | 1.16 candidate | RISK-001 through RISK-006 traced below; review pending; no control effectiveness or risk reduction claimed |
 | [M1-DOC-009, risk traceability matrix](risk-traceability-matrix.md) | 1.13 candidate | Startup and settings-restoration risks linked; platform and human review remain pending |
-| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.7 candidate | Startup/restoration criteria plus current Android local and hosted build/package evidence; device, release, support, and human verification remain pending |
-| [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.5 candidate | Proposed duration input and Settings design; exact-head review pending |
+| [M2-DOC-002, product test protocol](../testing/test-protocol.md) | 3.11 candidate | Adds tabletop criteria and bounded candidate evidence; device, release, support, and human verification remain pending |
+| [M2-DOC-004, accessible screen flows and theme prototypes](../design/accessible-screen-flows-and-theme-prototypes.md) | 3.8 candidate | Adds iOS tabletop arrangement; accessibility, usability and exact-head review pending |
 | [M2-DOC-005, usability review plan](../usability/usability-plan.md) | 1.6 candidate | Future refinement review scope; no participant session authorized |
 | [M2-DOC-006, usability findings and evidence status](../usability/usability-findings.md) | 1.2 candidate | Retrospective sessions and extended G06 redesign gap |
 | [M3-DOC-006, build/version/release conventions](../architecture/build-release-versioning.md) | 0.5 candidate | Records Android scaffold configuration, verified unsigned CI/local package evidence, and open release identity/support/approval decisions |
@@ -61,7 +61,7 @@ actual evidence is recorded.
 | REQ-012 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-004, RISK-005 | Settings personalization, 16-color palettes, distinct font choices, dot-free Ring track and dot-free detail-zero track; unrestricted-color visibility and human product/accessibility/risk review pending | TP-REQ-012 | Earlier JVM slider and browser observations do not establish acceptance of the expanded palette, new fonts or Ring slider. Platform font rendering, compact layout, keyboard/screen-reader behavior, and human review remain pending. |
 | REQ-013 | [Remaining-time use](../product/intended-use.md#supported-role-of-visual-time-and-optional-audio) | RISK-001, RISK-002, RISK-005 | [Detail mapping and actions](../design/accessible-screen-flows-and-theme-prototypes.md#m5-timer-scope-and-detail-mapping); G06 | TP-REQ-013 | Reported JVM Compose tests exercise actions at details 0–12, Tab/Enter, expanded overlay isolation and one compact large-font Restart; full visual matrix, screen readers and human review remain pending. |
 | REQ-014 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Full-duration preview, paused engine reset only for actual duration change and retained interruption | TP-REQ-014 | Reported JVM ViewModel tests cover changed duration, preview, appearance-only preservation and storage failure. Zero idle priority and warning restoration, complete persistence/platform and human verification require review. |
-| REQ-015 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-005 | Stationary Timer, sliding glass panels and native blur; no-clipping, fallback and assistive-tech evidence pending | TP-REQ-015 | Platform rendering, back gestures, focus and human review remain pending |
+| REQ-015 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-005 | Stationary Timer and sliding glass panels outside iOS tabletop; Timer above and Settings below an active horizontal division; no-clipping and assistive-tech evidence pending | TP-REQ-015 | Duo posture transitions, keyboard, focus, device rendering and human review remain pending |
 | REQ-016 | [Users and roles](../product/intended-use.md#users-population-and-roles) | RISK-001, RISK-002, RISK-004, RISK-005 | Quiet startup fallback and validated restored background; system-owned surfaces may differ | TP-REQ-016 | JVM persistence tests and platform compilation do not establish launch-frame behavior. Platform runtime, accessibility, usability, and human risk review remain pending. |
 
 For REQ-002/003/010/014/015 and RISK-001/RISK-002/RC-002-1, the
@@ -291,3 +291,4 @@ test procedures or acceptance criteria in this matrix.
 | 5.6 | Link the issue #93 Android execution record and source documents to draft PR #97; verification and release gaps remain explicit. |
 | 5.7 | Trace the proposed Android CI build and artifact to platform records without claiming hosted execution or behavioral verification. |
 | 5.8 | Trace verified hosted artifact and current local package/check evidence while retaining the Linux CI failure and device/release gaps. |
+| 5.9 | Trace horizontal iOS tabletop requirements to bounded automated and simulator evidence; retain device, accessibility and usability gaps. |

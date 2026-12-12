@@ -7,8 +7,8 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-005 |
-| Revision | 1.1 |
-| Current change review | [PR #78](https://github.com/Entreco/elchrono/pull/78); human acceptance and required specialist review pending |
+| Revision | 1.2 |
+| Current change review | Issue #102 internal TestFlight workflow candidate; review PR pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/dependency, licensing, and security reviewers as applicable; appointments and competence confirmation pending |
@@ -146,6 +146,15 @@ ARM64 desktop artifact for this assessment. This does not inventory or verify
 the artifacts selected on Windows, Linux, Intel macOS, or any unconfigured
 platform.
 
+## iOS release automation dependency
+
+The workflow-only Ruby dependency is separately inventoried because it is not
+declared by an app module and is not included in the shipped app runtime.
+
+| Component | Scope and resolved version | Published licence and provenance | Preliminary assessment and open action |
+|---|---|---|---|
+| Fastlane (`fastlane` Ruby gem) | `apps/mobile/ios/Gemfile`; pinned to 2.243.0 with the resolved dependency set in `apps/mobile/ios/Gemfile.lock`; used only by the manually dispatched iOS internal TestFlight workflow | MIT; [upstream repository](https://github.com/fastlane/fastlane), [2.243.0 release](https://github.com/fastlane/fastlane/releases/tag/2.243.0), [TestFlight action documentation](https://docs.fastlane.tools/actions/upload_to_testflight/). Uses App Store Connect API key authentication and Apple's Transporter for binary transfer. | Build/release automation only; not shipped in El Chrono. The lane targets the configured internal TestFlight group and disables external distribution. Pin and lock updates; review transitive gem licences/advisories and workflow use before distribution. The local lock resolves 104 gems, but a full transitive licence/security assessment and live credentialed upload remain pending. |
+
 ## Revision history
 
 | Revision | Change |
@@ -202,6 +211,9 @@ and reassess before relying on this inventory.
   and artifact POMs linked above.
 - [Logback releases](https://github.com/qos-ch/logback/releases) and its
   published parent POM linked above.
+- [Fastlane 2.243.0](https://github.com/fastlane/fastlane/releases/tag/2.243.0),
+  its [MIT licence](https://github.com/fastlane/fastlane/blob/2.243.0/LICENSE),
+  and [TestFlight upload action](https://docs.fastlane.tools/actions/upload_to_testflight/).
 - [M1-DOC-006 — applicability matrix](../governance/applicability-matrix.md)
   and [M1-DOC-001 — document controls](../governance/document-control.md).
 
@@ -220,3 +232,4 @@ and reassess before relying on this inventory.
 | 0.9 | Extend the existing Cloudy assessment to the remaining-time glass backdrop and preserve renderer and dependency review gaps. |
 | 1.0 | Record the bundled Nunito font, provenance and licence notice; retain platform and distribution review gaps. |
 | 1.1 | Clarify retained ViewModel/engine ownership and configuration-stop exclusion using existing APIs; preserve device-verification and dependency-review gaps. |
+| 1.2 | Inventory the pinned Fastlane CI dependency for #102 internal TestFlight distribution; retain transitive licence/security and credentialed-upload review gaps. |

@@ -3,7 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | M3-DOC-006 |
-| Revision | 0.5 |
+| Revision | 0.6 |
+| Current change review | Issue #102 internal iOS TestFlight workflow candidate; review PR pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Architecture/build, platform release, and configuration-control scopes; appointments and competence confirmation pending |
@@ -39,7 +40,7 @@ for issue #93 on 2026-11-26:
 | iOS | Xcode project sets `MARKETING_VERSION = 1.0` and `CURRENT_PROJECT_VERSION = 1`; `Info.plist` maps them to `CFBundleShortVersionString` and `CFBundleVersion`. | Scaffold values only; not a release baseline. |
 | Desktop | Kotlin Toolchain supports JAR and executable-JAR packaging; current desktop proof was tested on macOS only. | No application product-version field or cross-OS package baseline was established. |
 | Browser | Kotlin Toolchain package help lists `jar`, `executable-jar`, `aab`, and `maven-central-bundle`; it exposes no browser deployment package format. | Browser development-server output is not a verified distributable or offline package. |
-| iOS packaging | Version fields exist in Xcode project settings; the Kotlin Toolchain package formats do not list an iOS archive/IPA. | A signed release archive/export workflow is not established by this record. |
+| iOS packaging | Version fields exist in Xcode project settings; the Kotlin Toolchain package formats do not list an iOS archive/IPA. Issue #102 adds a protected Xcode archive/export and internal TestFlight workflow candidate; its live signing/upload path is not yet verified. | The local Xcode archive was built with `CODE_SIGNING_ALLOWED=NO`; it is not a signed artifact or release candidate. |
 | Shared/toolchain | `./kotlin show settings -m android -m ios` reports Kotlin 2.4.20 and Compose 1.12.1. | Toolchain/library versions are not the application version and are not release approval. |
 
 `maven-central-bundle` is a library-publishing format, not a customer-facing
@@ -82,6 +83,56 @@ Subject to product-owner and platform review before first release:
 These conventions do not determine app-store availability, support duration,
 minimum OS/browser versions, or a supported-platform matrix. Those require
 separate platform evidence and product-owner approval.
+
+## iOS internal TestFlight automation
+
+Issue [#102](https://github.com/Entreco/elchrono/issues/102) tracks the
+manually dispatched workflow at
+[`.github/workflows/ios-testflight.yml`](../../.github/workflows/ios-testflight.yml).
+It archives and exports the iOS device app with a manually installed
+distribution identity/profile, then uses the pinned Fastlane lane to upload
+only to the configured internal TestFlight group. Before upload, the lane
+queries App Store Connect and rejects a missing app or any configured group
+that does not exist as an internal group. Pull requests do not trigger this
+workflow. The job checks out the exact `main` dispatch SHA, rejects
+non-main dispatches and reruns, uses least-privilege repository permissions,
+and does not retain the signed IPA as a GitHub artifact.
+
+Before enabling the workflow, configure a GitHub Actions environment named
+`ios-testflight` with required human reviewers and deployment branches limited
+to `main`. The YAML environment reference alone does not enforce those
+settings; verify the effective GitHub protection before placing credentials
+or claiming the workflow is protected. Configure these environment variables:
+
+- `IOS_TEAM_ID`
+- `IOS_BUNDLE_IDENTIFIER`
+- `IOS_MARKETING_VERSION` — an owner-approved release version; do not copy the
+  scaffold `1.0` without approval.
+- `IOS_TESTFLIGHT_GROUP` — the explicitly approved internal tester group.
+
+Configure these values only as environment-scoped GitHub Actions secrets:
+
+- `IOS_DISTRIBUTION_P12_BASE64` and `IOS_DISTRIBUTION_P12_PASSWORD`
+- `IOS_APPSTORE_PROFILE_BASE64`
+- `ASC_API_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_API_KEY_P8`
+
+The provisioned profile must match the configured Apple team and exact bundle
+identifier. Use an App Store Connect team API key with sufficient App Manager
+or Admin access to distribute builds to testers; do not use Apple ID passwords.
+The workflow installs the certificate in a temporary keychain, installs the
+profile for the job, writes the API key only to a mode-600 temporary file, and
+removes signing material and build outputs when the job ends. GitHub secrets
+and environment approvals must still be configured and reviewed by the
+authorized account owner.
+
+The iOS build number is the unique GitHub workflow run number; workflow reruns
+are rejected so the same build number is not re-uploaded. The product version
+must be supplied as a reviewed environment variable. The workflow summary
+records source SHA, toolchain, bundle/version/build identity, run link, and
+IPA SHA-256; it does not retain the IPA. A successful upload is not evidence
+that a device was installed or tested, iOS is supported, or a platform release
+was approved. Public App Store production submission is explicitly outside
+#102.
 
 ## Per-platform release evidence
 
@@ -126,8 +177,11 @@ platform release approval are distinct gates.
   packaging passed on 2026-12-06. The resulting local AAB is unsigned and its
   digest and exact commands are recorded in the test protocol; no physical
   device was available.
-- iOS scaffold values are `1.0` and `1`; signing/archive/export, store
-  delivery, and release verification are not established here.
+- iOS scaffold values are `1.0` and `1`. The #102 workflow candidate builds
+  an unsigned local archive and defines protected signing/TestFlight steps,
+  but no Apple credentials are configured here; signed export, upload,
+  internal distribution, physical-device verification, and release approval
+  remain unverified.
 - Desktop executable-JAR packaging was observed in the macOS feasibility work,
   but independent install/launch and non-macOS packaging remain unverified.
 - The browser toolchain package interface has no listed web deployment format.
@@ -171,3 +225,4 @@ conformity claim, or certification claim.
 | 0.3 | Link the issue #93 Android configuration evidence to draft PR #97; required review and release decisions remain pending. |
 | 0.4 | Describe the proposed Android CI artifact and retain hosted execution, signing, and release-evidence gaps. |
 | 0.5 | Verify the hosted Android artifact and current local package; record the Linux CI failure and retain signing/device/release blockers. |
+| 0.6 | Define the #102 protected iOS internal TestFlight workflow and secret boundary; record the unsigned local archive and retain unverified signing, upload, device, and release gates. |

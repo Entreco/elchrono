@@ -7,14 +7,14 @@ Desktop keyboard changes: [PR #73](https://github.com/Entreco/elchrono/pull/73).
 | Field | Value |
 |---|---|
 | Document ID | M2-DOC-002 |
-| Revision | 3.8 |
-| Current change review | Issue #94 iOS simulator launch-only evidence update in [draft PR #101](https://github.com/Entreco/elchrono/pull/101); human acceptance and required specialist review pending |
+| Revision | 3.9 |
+| Current change review | Issue #102 protected iOS internal TestFlight workflow candidate; review PR pending |
 | Document owner | @Entreco |
 | Author | Copilot; human accountability remains with the owner |
 | Required reviewers | Test and product requirements review: @Entreco, designated by the product owner; exact-revision acceptance and findings disposition are recorded in the review PR |
 | Approver | @Entreco, after required reviews and findings resolution |
 | Related issue | [#25](https://github.com/Entreco/elchrono/issues/25) |
-| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); final exact-head acceptance pending |
+| Review PR | Prior baselines: [PR #27](https://github.com/Entreco/elchrono/pull/27), [PR #31](https://github.com/Entreco/elchrono/pull/31), [PR #32](https://github.com/Entreco/elchrono/pull/32), and [PR #41](https://github.com/Entreco/elchrono/pull/41); issue #47 review: [PR #59](https://github.com/Entreco/elchrono/pull/59); #67 candidate: [draft PR #68](https://github.com/Entreco/elchrono/pull/68); #66 review: [draft PR #70](https://github.com/Entreco/elchrono/pull/70); Settings foreground: [PR #72](https://github.com/Entreco/elchrono/pull/72); issue #82 update: [draft PR #92](https://github.com/Entreco/elchrono/pull/92); issue #93 CI groundwork: [PR #97](https://github.com/Entreco/elchrono/pull/97) (merged; artifact evidence only); current evidence update: [PR #100](https://github.com/Entreco/elchrono/pull/100); #94 simulator evidence: [PR #101](https://github.com/Entreco/elchrono/pull/101) (merged); #102 review PR pending |
 
 Lifecycle status is derived from the branch and PR context, not stored in this
 table. See [document controls](../governance/document-control.md#lifecycle-and-approval).
@@ -98,6 +98,38 @@ This is simulator build, launch, and initial rendering evidence only. No
 interaction, accessibility, lifecycle, interruption, offline, physical-device
 installation/update or signing, release packaging, or minimum iOS version was
 verified. This evidence does not establish iOS support or complete issue #94.
+
+### Issue #102 iOS internal TestFlight workflow candidate
+
+On macOS 26.7.3 build 25G342 arm64, Xcode 27.2 build 27B52, Kotlin Toolchain
+0.13.0, OpenJDK 25.0.4.1, and Ruby 3.3.4:
+
+- `./kotlin build -m ios -p iosArm64` passed. The toolchain warned that no
+  `DEVELOPMENT_TEAM` is configured and disabled signing; this was a compile
+  check only.
+- `xcodebuild archive -project apps/mobile/ios/module.xcodeproj -scheme ios -configuration Release -destination 'generic/platform=iOS' -archivePath build/ios-internal-testflight-unsigned.xcarchive CODE_SIGNING_ALLOWED=NO`
+  completed successfully and produced an app archive with bundle identifier
+  `nl.entreco.elchrono.ElChrono`, version `1.0`, and build `1`. Signing was
+  explicitly disabled; this is not an IPA or release candidate.
+- `cd apps/mobile/ios && bundle lock` and
+  `bundle install --jobs 4 --retry 3` passed, resolving Fastlane 2.243.0 and
+  its locked dependencies. `ruby -c fastlane/Fastfile`,
+  `bundle check`, and `bundle exec fastlane lanes` passed; the lane was
+  discovered without invoking an upload. Fastlane warned that Ruby 3.3 support
+  will be removed; CI is configured to use Ruby 3.4.
+- The lane's App Store Connect preflight rejects a missing app or any configured
+  group that is not an existing internal group before starting the upload.
+- `.github/workflows/ios-testflight.yml` parsed as YAML. The workflow is
+  manually dispatched from `main`, uses the protected `ios-testflight`
+  environment, and is not run from pull requests. Its GitHub environment,
+  secrets, Apple signing assets, and App Store Connect API key are not
+  configured or verified in this environment.
+
+No signing credential was available or used. No signed export, workflow run,
+App Store Connect upload, TestFlight processing/group distribution, physical
+device installation/update, or public App Store submission was performed.
+Issue #94 remains open for its device and product-verification criteria; this
+candidate does not establish iOS support or release approval.
 
 ### Issue #95 startup candidate evidence
 
@@ -814,3 +846,4 @@ support.
 | 3.6 | Describe the Android CI build and artifact verification scope without claiming a hosted-run or device pass. |
 | 3.7 | Verify the merged Android CI artifact and current local checks; record the hosted Linux failure and retain device, signing, support, and release gaps. |
 | 3.8 | Record issue #94's iOS simulator launch and initial rendering with its observed status-bar time; retain physical-device, signing, minimum-version, support, and release gaps. |
+| 3.9 | Record issue #102's unsigned iOS archive, locked Fastlane setup, and workflow candidate; retain signing, upload, device, and release gaps. |
